@@ -9,7 +9,6 @@
   "categories": [
     "today",
     "anger",
-    "relationship",
     "selfcontrol"
   ],
   "summary": "야고보는 듣기는 빨리, 말하기와 화내기는 천천히 하라고 했습니다. 사람의 화는 하나님의 의를 이루지 못한다고 했습니다.",
@@ -39,7 +38,7 @@
       }
     }
   ],
-  "reviewed": false,
-  "reviewer": "",
-  "notes": "앞 절(18절)은 하나님이 진리의 말씀으로 우리를 낳으셨다는 내용, 뒤 절(21절)은 마음에 심어진 말씀을 온유함으로 받으라는 내용. '말씀을 듣고 행하라'(22절)로 이어짐."
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-11-30 초기 검토 통과 (content/review-log/initial-9.md)"
 }

@@ -38,7 +38,7 @@
       }
     }
   ],
-  "reviewed": false,
-  "reviewer": "",
-  "notes": "앞 절(5절)은 관용을 모든 사람에게 알게 하라, 주께서 가까우시다는 내용. 뒤 절(8절)은 참되고 옳은 것을 생각하라는 내용."
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-11-30 초기 검토 통과 (content/review-log/initial-9.md)"
 }

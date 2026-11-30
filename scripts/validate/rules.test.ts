@@ -83,6 +83,9 @@ describe('checkCard', () => {
     const card = base({ summary: '예수님은 제자들에게 기도를 가르쳐 줍니다.' })
     expect(checkCard(card, ctx()).join()).toMatch(/가르쳐 줍니다/)
     expect(checkCard(card, ctx({ passageText: () => '그들을 가르쳐 이르시되' }))).toEqual([])
+    // 활용형도 잡는다 (2차 검토에서 '가르쳐 주셨습니다'가 빠져나간 사례)
+    const past = base({ summary: '예수님은 이렇게 기도하라며 기도를 가르쳐 주셨습니다.' })
+    expect(checkCard(past, ctx()).join()).toMatch(/가르쳐 줍니다/)
   })
 
   it('적용 금지 표현', () => {
