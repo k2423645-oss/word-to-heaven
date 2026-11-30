@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 말씀에서 천국까지 앱 아이콘: 브라운 바탕 + 흰 새싹 -->
+  <rect width="512" height="512" rx="112" fill="#A3845E"/>
+  <g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 392V268" fill="none" stroke-width="30"/>
+    <path d="M256 300C196 302 146 262 132 190C200 184 250 226 256 300Z" stroke-width="8"/>
+    <path d="M256 262C264 182 320 128 392 128C392 206 338 258 256 262Z" stroke-width="8"/>
+    <path d="M180 394H332" fill="none" stroke-width="30"/>
+  </g>
+</svg>

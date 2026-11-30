@@ -42,14 +42,15 @@ export default function TodayScreen({ cat, sheetOpen }: Props) {
     return [TODAY, ...moods]
   }, [recent])
 
-  const todayPick = useTodayPick(category, today)
+  const missing = (['krv', 'easy'] as BibleVersion[]).filter((v) => status && !status[v])
+  // 본문이 있어 카드를 실제로 보여 줄 때만 '말씀을 연 날'로 기록
+  const todayPick = useTodayPick(category, today, status !== null && missing.length < 2)
   const pick = todayPick?.pick
   const practice = usePractice(today, pick?.card.id, pick?.appIndex)
 
   const select = (id: string) => navigate({ name: 'today', ...(id === TODAY ? {} : { cat: id }) }, { replace: true })
   const closeSheet = useCallback(() => goBack({ name: 'today', cat }), [cat])
 
-  const missing = (['krv', 'easy'] as BibleVersion[]).filter((v) => status && !status[v])
   const meta = CATEGORY.get(category)!
   const streak = stats?.streak ?? 0
 

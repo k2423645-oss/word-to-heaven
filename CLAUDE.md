@@ -34,7 +34,9 @@
 
 - `npm run dev` — 개발 서버
 - `npm run dev -- --host` — 같은 와이파이의 휴대폰에서 화면 확인
-- `npm run build` → `dist/`를 정적 호스팅에 배포
+- `npm run build` → `dist/`를 GitHub Pages(`/word-to-heaven/` 하위 경로)에 배포. 빌드 시 `404.html` 자동 생성
+- `npm run preview` → `http://localhost:4173/word-to-heaven/` 에서 배포본 확인 (개발 서버 `npm run dev`는 `/` 경로)
+- `node scripts/make-icons.mjs` — `public/icons/*.svg`로 앱 아이콘 PNG 생성 (로컬 Chrome 사용, 아이콘을 바꿀 때만)
 - `python3 scripts/import_bible.py <원본.txt|폴더> <출력.json> <krv|easy>` — 원본 txt → 앱 JSON 변환 (이미 변환 완료, 원본이 바뀔 때만 다시 실행)
 - `npm run validate` — 카드 검증 (5절·글자 수·metric·참조 존재 여부)
 - `npm test` — 단위 테스트

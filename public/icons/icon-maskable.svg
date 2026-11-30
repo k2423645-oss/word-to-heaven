@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- maskable: 바탕을 가득 채우고, 새싹은 가운데 안전 영역(지름 80%) 안에 -->
+  <rect width="512" height="512" fill="#A3845E"/>
+  <g transform="translate(256 262) scale(0.72) translate(-256 -262)" fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 392V268" fill="none" stroke-width="30"/>
+    <path d="M256 300C196 302 146 262 132 190C200 184 250 226 256 300Z" stroke-width="8"/>
+    <path d="M256 262C264 182 320 128 392 128C392 206 338 258 256 262Z" stroke-width="8"/>
+    <path d="M180 394H332" fill="none" stroke-width="30"/>
+  </g>
+</svg>

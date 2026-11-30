@@ -5,7 +5,9 @@ import App from './App'
 import { db } from './db/db'
 import { requestPersistentStorage } from './db/importBible'
 import { notifyBibleChanged } from './db/useBibleStatus'
+import { applyFontScale } from './lib/readingPrefs'
 
+applyFontScale()
 void requestPersistentStorage()
 
 if (import.meta.env.DEV) {

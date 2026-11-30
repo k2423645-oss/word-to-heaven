@@ -4,6 +4,7 @@ export type ReadMode = 'both' | 'krv' | 'easy'
 const MODE_KEY = 'wth:bibleMode'
 const LAST_KEY = 'wth:lastChapter'
 
+/** 기본 번역 = 마지막으로 고른 번역 보기 (설정과 카드·성경 화면이 같은 값을 쓴다) */
 export function getReadMode(): ReadMode {
   const v = localStorage.getItem(MODE_KEY)
   return v === 'krv' || v === 'easy' ? v : 'both'
@@ -48,3 +49,27 @@ export function pushRecentMood(id: string): string[] {
   localStorage.setItem(MOODS_KEY, JSON.stringify(next))
   return next
 }
+
+// ───────── 글자 크기 ─────────
+
+export type FontScale = 's' | 'm' | 'l'
+const FONT_KEY = 'wth:fontScale'
+
+export function getFontScale(): FontScale {
+  const v = localStorage.getItem(FONT_KEY)
+  return v === 's' || v === 'l' ? v : 'm'
+}
+
+/** <html data-fs>로 읽는 글 크기 배율을 바꾼다 (index.css --fs) */
+export function applyFontScale(fs: FontScale = getFontScale()) {
+  if (fs === 'm') delete document.documentElement.dataset.fs
+  else document.documentElement.dataset.fs = fs
+}
+
+export function setFontScale(fs: FontScale) {
+  localStorage.setItem(FONT_KEY, fs)
+  applyFontScale(fs)
+}
+
+/** 백업에 넣는 기기 설정 키 (localStorage) */
+export const PREF_KEYS = [MODE_KEY, LAST_KEY, SALT_KEY, MOODS_KEY, FONT_KEY] as const

@@ -16,8 +16,11 @@ export interface TodayPick {
   next: () => void
 }
 
-/** 오늘(date) 이 카테고리에서 보여 줄 카드. 보여 준 기록은 db.shown에 남긴다. */
-export function useTodayPick(category: string, date: string): TodayPick | null {
+/**
+ * 오늘(date) 이 카테고리에서 보여 줄 카드. 보여 준 기록은 db.shown에 남긴다.
+ * record=false(성경 본문이 아직 없어 카드를 못 보여 줄 때)면 기록하지 않는다 — '말씀을 연 날'로 세지 않음.
+ */
+export function useTodayPick(category: string, date: string, record = true): TodayPick | null {
   const history = useLive(() => db.shown.toArray(), [])
   const hidden = useHidden()
   const salt = useMemo(() => getDeviceSalt(), [])
@@ -45,9 +48,9 @@ export function useTodayPick(category: string, date: string): TodayPick | null {
   )
 
   useEffect(() => {
-    if (!pick || recorded) return
+    if (!pick || recorded || !record) return
     void db.shown.put({ date, category, reroll, cardId: pick.card.id, appIndex: pick.appIndex })
-  }, [pick, recorded, date, category, reroll])
+  }, [pick, recorded, record, date, category, reroll])
 
   const left = rerollsLeft(category, reroll)
 

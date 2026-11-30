@@ -39,12 +39,22 @@
   --card-pad: 22px;
   --nav-h: 92px;
 
+  /* 글자 크기 3단계 (DESIGN.md 2장): 성경 본문 기준 16 / 18 / 21px, 읽는 글은 같은 비율 */
+  --fs: 1;
+
   /* 2. 글꼴 */
   --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
     'Noto Sans KR', sans-serif;
 }
 
 /* 다크 모드 (1.1) — 브라운·그린은 그대로 */
+:root[data-fs='s'] {
+  --fs: 0.8889; /* 16 / 18 */
+}
+:root[data-fs='l'] {
+  --fs: 1.1667; /* 21 / 18 */
+}
+
 :root[data-theme='dark'] {
   --bg: #000000;
   --surface: #1c1c1e;
@@ -100,12 +110,15 @@
   --text-card-title: 20px;
   --text-logo: 18px;
   --text-logo--letter-spacing: -0.3px;
-  --text-verse: 18px;
+  --text-verse: calc(18px * var(--fs));
   --text-verse--line-height: 1.75;
-  --text-verse-sm: 16px;
+  --text-verse-sm: max(16px, calc(16px * var(--fs))); /* 읽는 글은 16px 아래로 내리지 않음 (CLAUDE.md, DESIGN.md 5장) */
   --text-verse-sm--line-height: 1.7;
-  --text-lead: 16px;
+  --text-lead: max(16px, calc(16px * var(--fs)));
   --text-lead--line-height: 1.65;
+  /* 해석·실천 항목 등 읽는 글 */
+  --text-read: max(16px, calc(16px * var(--fs)));
+  --text-read--line-height: 1.65;
   --text-label: 13px;
 }
 

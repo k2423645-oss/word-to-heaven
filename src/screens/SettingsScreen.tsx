@@ -3,6 +3,9 @@ import { db } from '../db/db'
 import { importBibleText, requestPersistentStorage } from '../db/importBible'
 import { notifyBibleChanged, useBibleStatus } from '../db/useBibleStatus'
 import { VERSION_LABEL, type BibleMeta, type BibleVersion } from '../types/bible'
+import BackupRestore from './settings/BackupRestore'
+import Credits from './settings/Credits'
+import DisplaySettings from './settings/DisplaySettings'
 import HiddenCards from './settings/HiddenCards'
 
 type Line = { kind: 'ok' | 'skip' | 'error'; text: string }
@@ -11,7 +14,7 @@ const VERSIONS: BibleVersion[] = ['krv', 'easy']
 const fmt = (n: number) => n.toLocaleString('ko-KR')
 const countText = (m: BibleMeta) => `${fmt(m.verseSpan)}절 (${fmt(m.entries)}줄)`
 
-/** 나(설정) — 성경 본문 가져오기 (SPEC 7.1), 숨긴 카드 (SPEC 8.5) */
+/** 나(설정) — 성경 본문 가져오기(SPEC 7.1), 글자 크기·기본 번역, 숨긴 카드·백업(SPEC 8.5), 출처 */
 export default function SettingsScreen() {
   const status = useBibleStatus()
   const inputRef = useRef<HTMLInputElement>(null)
@@ -56,7 +59,7 @@ export default function SettingsScreen() {
           {VERSIONS.map((v) => {
             const m = status?.[v]
             return (
-              <li key={v} className="flex items-center justify-between py-3 text-[15px]">
+              <li key={v} className="flex items-center justify-between py-3 text-[16px]">
                 <span className="font-bold">{VERSION_LABEL[v]}</span>
                 {status === null ? (
                   <span className="text-ink-3">확인 중…</span>
@@ -88,7 +91,7 @@ export default function SettingsScreen() {
         </button>
 
         {lines.length > 0 && (
-          <ul className="mt-4 space-y-2 text-[15px] leading-[1.6]" aria-live="polite">
+          <ul className="mt-4 space-y-2 text-[16px] leading-[1.6]" aria-live="polite">
             {lines.map((l, i) => (
               <li
                 key={i}
@@ -102,7 +105,10 @@ export default function SettingsScreen() {
         )}
       </section>
 
+      <DisplaySettings />
       <HiddenCards />
+      <BackupRestore />
+      <Credits />
     </div>
   )
 }

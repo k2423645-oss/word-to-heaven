@@ -99,7 +99,7 @@ export default function ApplyCard({ app, status, onStatus, left, onContext, onNe
             <path d="M5 12l5 5L19 7" />
           </svg>
         </span>
-        <span className={['text-[16px] leading-[1.45] font-bold', done ? 'text-green' : 'text-ink'].join(' ')}>
+        <span className={['text-read leading-[1.45] font-bold', done ? 'text-green' : 'text-ink'].join(' ')}>
           {app.action}
         </span>
       </button>
