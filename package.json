@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "validate": "node scripts/validate-cards.ts"
+    "validate": "node scripts/validate-cards.ts",
+    "encrypt-bible": "node scripts/encrypt-bible.ts"
   },
   "dependencies": {
     "dexie": "^4.4.7",

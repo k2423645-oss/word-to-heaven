@@ -245,7 +245,9 @@ settings:  { fontScale, theme, primaryVersion, reminderTime, rerollLimit }
   ↓
 [폰] 주소 접속 → "홈 화면에 추가" (아이콘으로 설치)
   ↓
-[폰] 설정 > 성경 본문 가져오기 → krv.json, easy.json 선택
+[폰] 첫 화면(또는 설정) > 비밀번호 입력 → 앱과 함께 배포된 암호화 본문(bible/*.enc)을
+       내려받아 브라우저 안에서 풀어 적재
+   또는 설정 > 파일로 가져오기 → krv.json, easy.json 선택
        (PC에서 변환한 파일을 카톡 '나에게 보내기'·파일 앱·드라이브로 옮겨 둠)
   ↓
 본문은 폰의 IndexedDB에 저장 → 이후 비행기 모드에서도 전부 동작
@@ -293,6 +295,7 @@ settings:  { fontScale, theme, primaryVersion, reminderTime, rerollLimit }
 - 본문 원본 파일(개역개정, 쉬운성경)은 사용자가 직접 준비한다. Claude Code는 본문을 생성하거나 기억으로 채우지 않는다.
 - 원본 txt는 `python3 scripts/import_bible.py`로 변환한다 (이미 변환 완료: `krv.json`, `easy.json`). 변환된 파일을 7.1 방식으로 폰에 넣는다.
 - 원본·변환 파일은 저장소에 커밋하지 않는다(`.gitignore`). 배포 폴더(`dist/`)에도 들어가지 않게 한다.
+- 배포용 암호화 본문: `npm run encrypt-bible`로 `public/bible/{krv,easy}.enc`를 만든다 (PBKDF2-SHA256 60만 회 → AES-256-GCM, gzip 압축). 비밀번호는 실행할 때만 입력하고 어디에도 저장하지 않는다. 암호문은 누구나 내려받을 수 있으므로 비밀번호는 길게 정한다. 비밀번호가 틀리면 "비밀번호가 맞지 않습니다"만 표시하고 아무것도 적재하지 않는다.
 - 개발 중 테스트는 더미 본문으로 한다.
 
 ---

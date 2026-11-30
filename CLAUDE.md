@@ -9,7 +9,7 @@
 3. **카드 하나의 본문 범위는 최대 5절, 같은 장 안에서만.**
 4. `content/cards/`의 카드 중 `reviewed: true`인 것만 앱에 노출한다.
 5. 카드는 `content/drafts/`에 먼저 쓴다. `reviewed: true, reviewer: "auto"`로 바꿔 `content/cards/`로 옮기는 것은 **`npm run validate` 통과 + 작성자와 다른 서브에이전트의 검토 통과** 두 조건을 모두 만족할 때만 한다 (사람 검수 없음, 사용자 결정). 검토를 직접 작성한 맥락에서 스스로 하지 않는다.
-6. 개역개정·쉬운성경 데이터 파일은 `.gitignore`에 포함하고, 빌드 결과(`dist/`)에도 들어가지 않게 한다. 본문은 사용자가 폰에서 '성경 본문 가져오기'로 넣는다 (SPEC 7.1).
+6. 개역개정·쉬운성경 **평문** 데이터 파일은 `.gitignore`에 포함하고, 빌드 결과(`dist/`)에도 들어가지 않게 한다. 저장소·배포에는 비밀번호로 암호화한 `public/bible/*.enc`만 둔다. 본문은 사용자가 폰에서 비밀번호 입력 또는 '파일로 가져오기'로 넣는다 (SPEC 7.1). 비밀번호는 파일·코드·환경 변수 어디에도 저장하지 않는다.
 7. 같은 구절을 여러 카테고리에 쓰는 것은 허용된다. 이때 카테고리마다 다른 적용을 `applications[].categories`로 붙인다.
 8. 카드 후보는 `CANDIDATES.md` / `content/candidates.json`에 있다. 목록에 없는 구절로 카드를 만들 때는 먼저 사용자에게 확인한다.
 
@@ -38,5 +38,6 @@
 - `npm run preview` → `http://localhost:4173/word-to-heaven/` 에서 배포본 확인 (개발 서버 `npm run dev`는 `/` 경로)
 - `node scripts/make-icons.mjs` — `public/icons/*.svg`로 앱 아이콘 PNG 생성 (로컬 Chrome 사용, 아이콘을 바꿀 때만)
 - `python3 scripts/import_bible.py <원본.txt|폴더> <출력.json> <krv|easy>` — 원본 txt → 앱 JSON 변환 (이미 변환 완료, 원본이 바뀔 때만 다시 실행)
+- `npm run encrypt-bible` — `data/bible/{krv,easy}.json`을 비밀번호(실행 시 입력, 10자 이상)로 암호화해 `public/bible/*.enc` 생성 (PBKDF2-SHA256 → AES-256-GCM, 형식은 `src/lib/bibleCrypto.ts`). 비밀번호를 바꾸거나 본문이 바뀔 때만
 - `npm run validate` — 카드 검증 (5절·글자 수·metric·참조 존재 여부)
 - `npm test` — 단위 테스트

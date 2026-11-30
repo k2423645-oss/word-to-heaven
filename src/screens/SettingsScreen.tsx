@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import BibleUnlock from '../components/BibleUnlock'
 import { db } from '../db/db'
 import { importBibleText, requestPersistentStorage } from '../db/importBible'
 import { notifyBibleChanged, useBibleStatus } from '../db/useBibleStatus'
@@ -51,8 +52,7 @@ export default function SettingsScreen() {
       <section className="rounded-card bg-surface p-card shadow-card">
         <h2 className="mb-1 text-card-title font-extrabold">성경 본문 가져오기</h2>
         <p className="mb-4 text-[16px] leading-[1.6] text-ink-2">
-          PC에서 변환한 <b>krv.json</b>(개역개정), <b>easy.json</b>(쉬운성경)을 선택하세요. 두 파일을 한 번에 골라도
-          됩니다. 본문은 이 기기에만 저장되고, 이후에는 인터넷 없이 읽을 수 있습니다.
+          본문은 이 기기에만 저장되고, 이후에는 인터넷 없이 읽을 수 있습니다.
         </p>
 
         <ul className="mb-4 divide-y divide-line rounded-box bg-surface-2 px-4">
@@ -73,6 +73,15 @@ export default function SettingsScreen() {
           })}
         </ul>
 
+        <h3 className="mb-1 text-[17px] font-extrabold">비밀번호로 열기</h3>
+        <p className="mb-3 text-[16px] leading-[1.6] text-ink-2">받은 비밀번호를 넣으면 두 번역을 한 번에 넣습니다.</p>
+        <BibleUnlock />
+
+        <h3 className="mt-6 mb-1 text-[17px] font-extrabold">파일로 가져오기</h3>
+        <p className="mb-3 text-[16px] leading-[1.6] text-ink-2">
+          PC에서 변환한 <b>krv.json</b>(개역개정), <b>easy.json</b>(쉬운성경)을 선택하세요. 두 파일을 한 번에 골라도
+          됩니다.
+        </p>
         <input
           ref={inputRef}
           type="file"
@@ -85,7 +94,7 @@ export default function SettingsScreen() {
           type="button"
           disabled={busy}
           onClick={() => inputRef.current?.click()}
-          className="flex h-btn w-full items-center justify-center rounded-btn bg-primary text-[18px] font-bold text-white disabled:opacity-60"
+          className="flex h-btn w-full items-center justify-center rounded-btn bg-surface-2 text-[18px] font-bold text-ink-2 disabled:opacity-60"
         >
           {busy ? '검증·적재 중…' : '파일 선택'}
         </button>
