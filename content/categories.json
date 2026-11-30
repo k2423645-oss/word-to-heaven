@@ -1,0 +1,159 @@
+[
+  {
+    "id": "today",
+    "label": "오늘의 배움",
+    "default": true,
+    "emoji": "☀️",
+    "headline": "오늘 하루, 말씀 한 걸음"
+  },
+  {
+    "id": "joy",
+    "label": "기쁠 때",
+    "emoji": "😊",
+    "headline": "이 기쁨을 함께 나눠요"
+  },
+  {
+    "id": "thanks",
+    "label": "감사할 때",
+    "emoji": "🙏",
+    "headline": "감사로 하루를 채워요"
+  },
+  {
+    "id": "sad",
+    "label": "슬플 때",
+    "emoji": "😢",
+    "headline": "울어도 괜찮아요"
+  },
+  {
+    "id": "anger",
+    "label": "화날 때",
+    "emoji": "😤",
+    "headline": "화를 내일로 넘기지 않기"
+  },
+  {
+    "id": "selfcontrol",
+    "label": "감정을 다스리고 싶을 때",
+    "emoji": "🫧",
+    "headline": "마음을 지키는 하루"
+  },
+  {
+    "id": "anxiety",
+    "label": "불안·걱정될 때",
+    "emoji": "😟",
+    "headline": "걱정을 기도로 바꿔요"
+  },
+  {
+    "id": "lonely",
+    "label": "외로울 때",
+    "emoji": "🫂",
+    "headline": "혼자가 아니에요"
+  },
+  {
+    "id": "tired",
+    "label": "지칠 때",
+    "emoji": "😮‍💨",
+    "headline": "무거운 짐, 오늘은 내려놓아도 괜찮아요"
+  },
+  {
+    "id": "relationship",
+    "label": "관계가 힘들 때",
+    "emoji": "🤝",
+    "headline": "먼저 다가가는 하루"
+  },
+  {
+    "id": "temptation",
+    "label": "유혹이 있을 때",
+    "emoji": "🛡️",
+    "headline": "오늘 한 번 더 지켜요"
+  },
+  {
+    "id": "decision",
+    "label": "결정을 앞두고",
+    "emoji": "🧭",
+    "headline": "길을 묻는 하루"
+  },
+  {
+    "id": "fear",
+    "label": "두려울 때",
+    "emoji": "😨",
+    "headline": "두려워도 한 걸음"
+  },
+  {
+    "id": "hurt",
+    "label": "상처받았을 때",
+    "emoji": "🩹",
+    "headline": "상처 위에 말씀 한 줄"
+  },
+  {
+    "id": "forgive",
+    "label": "용서가 안 될 때",
+    "emoji": "🕊️",
+    "headline": "용서는 작게 시작해요"
+  },
+  {
+    "id": "guilt",
+    "label": "죄책감이 들 때",
+    "emoji": "💧",
+    "headline": "다시 시작할 수 있어요"
+  },
+  {
+    "id": "envy",
+    "label": "비교·질투가 날 때",
+    "emoji": "🪞",
+    "headline": "내 걸음에 집중해요"
+  },
+  {
+    "id": "pride",
+    "label": "교만해질 때",
+    "emoji": "🌾",
+    "headline": "낮아지는 연습"
+  },
+  {
+    "id": "failure",
+    "label": "실패했을 때",
+    "emoji": "🌱",
+    "headline": "넘어져도 다시 일어나요"
+  },
+  {
+    "id": "waiting",
+    "label": "기다림이 길 때",
+    "emoji": "⏳",
+    "headline": "기다림도 걸음이에요"
+  },
+  {
+    "id": "doubt",
+    "label": "믿음이 흔들릴 때",
+    "emoji": "❓",
+    "headline": "흔들려도 붙잡아요"
+  },
+  {
+    "id": "prayer",
+    "label": "기도가 안 될 때",
+    "emoji": "🤲",
+    "headline": "한 마디 기도부터"
+  },
+  {
+    "id": "work",
+    "label": "일·직장이 힘들 때",
+    "emoji": "💼",
+    "headline": "맡은 일을 주께 하듯"
+  },
+  {
+    "id": "money",
+    "label": "돈 걱정이 될 때",
+    "emoji": "🪙",
+    "headline": "있는 것에 감사해요"
+  },
+  {
+    "id": "family",
+    "label": "가족과 갈등이 있을 때",
+    "emoji": "🏠",
+    "headline": "가족에게 한 마디 더"
+  },
+  {
+    "id": "sick",
+    "label": "몸이 아플 때",
+    "emoji": "🤍",
+    "headline": "오늘은 몸도 마음도 쉬어요"
+  }
+]

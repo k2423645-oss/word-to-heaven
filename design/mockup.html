@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말씀에서 천국까지 — UI 시안 v0.2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ===== 디자인 토큰 (DESIGN.md와 동일) ===== */
+:root{
+  --bg:#F2F2F6;          /* 앱 배경: 밝은 쿨그레이 */
+  --surface:#FFFFFF;     /* 카드 */
+  --surface-2:#EBEBF0;   /* 칩·보조 영역 */
+  --tile:#ECEAE7;        /* 상단 타일 배경 (따뜻한 회색) */
+  --primary:#A3845E;     /* 메인 브라운 (버튼) */
+  --primary-soft:#F3EDE6;/* 브라운 연한 배경 */
+  --primary-ink:#8A6B45; /* 브라운 텍스트 */
+  --accent:#E8890C;      /* 오렌지 배지 */
+  --green:#1E9E5A;       /* 새싹·완료 */
+  --green-soft:#E3F4EA;
+  --ink:#1C1C1E;         /* 본문 텍스트 */
+  --ink-2:#6E6E73;       /* 보조 텍스트 */
+  --ink-3:#AEAEB2;       /* 비활성 */
+  --easy:#5A6A8A;        /* 쉬운성경 본문 (회청색) */
+  --line:#E5E5EA;
+  --r-lg:28px; --r-md:20px; --r-sm:14px; --r-pill:999px;
+  --shadow:0 2px 12px rgba(0,0,0,.05);
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:#D9D6D2;color:var(--ink);-webkit-font-smoothing:antialiased;padding:32px 16px 64px}
+h1.page{font-size:22px;font-weight:800;text-align:center;margin-bottom:6px}
+p.sub{font-size:14px;color:#55524E;text-align:center;margin-bottom:28px}
+.row{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start}
+.frame-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.frame-label{font-size:14px;font-weight:700;color:#3B3834}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:44px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.18);border:10px solid #1C1C1E}
+.screen{height:100%;overflow-y:auto;padding:18px 18px 120px;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+
+/* ===== 공통 컴포넌트 ===== */
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.pill-btn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);padding:9px 16px;font-size:15px;font-weight:700}
+.logo{font-size:18px;font-weight:800;color:var(--primary-ink);letter-spacing:-.3px}
+.tr{display:flex;gap:8px;align-items:center}
+.icon-btn{width:46px;height:46px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center}
+.title{font-size:26px;font-weight:800;line-height:1.35;letter-spacing:-.4px;margin:6px 4px 18px}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;background:var(--surface-2);color:var(--ink-2);border-radius:10px;padding:6px 11px;font-size:13px;font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border-radius:var(--r-md);border:0;background:var(--primary);color:#fff;font:700 18px var(--font)}
+.btn.ghost{background:var(--primary-soft);color:var(--primary-ink);height:48px;font-size:15px}
+.badge{background:var(--accent);color:#fff;border-radius:var(--r-pill);padding:3px 10px;font-size:13px;font-weight:800}
+.label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:8px;letter-spacing:.2px}
+
+/* 주간 연속 */
+.week{background:var(--surface-2);border-radius:var(--r-md);padding:14px 14px;gap:8px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.days{display:flex;gap:5px}
+.day{width:30px;height:30px;border-radius:50%;border:1.5px solid #D1D1D6;display:grid;place-items:center;font-size:13px;color:var(--ink-2);background:#fff}
+.day.done{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.day.today{border:2px solid var(--green);color:var(--green);font-weight:800}
+.streak{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;color:var(--ink-2)}
+.streak b{font-size:22px;color:var(--green);font-weight:800}
+
+/* 상단 타일 */
+.tiles{display:flex;justify-content:space-between;margin-bottom:22px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;width:76px}
+.tile .ic{width:64px;height:64px;border-radius:22px;background:var(--tile);display:grid;place-items:center;font-size:28px}
+.tile.on .ic{background:var(--primary-soft);outline:2px solid var(--primary)}
+.tile span{font-size:13px;font-weight:600;color:#3A3A3C;white-space:nowrap}
+
+/* 말씀 카드 */
+.ref{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.ref h3{font-size:20px;font-weight:800}
+.seg{display:flex;background:var(--surface-2);border-radius:12px;padding:3px;margin-bottom:16px}
+.seg button{flex:1;border:0;background:transparent;font:600 13px var(--font);color:var(--ink-2);padding:8px 0;border-radius:10px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.verse{display:flex;gap:10px;margin-bottom:12px}
+.verse .n{font-size:13px;font-weight:800;color:var(--primary-ink);min-width:18px;padding-top:4px}
+.verse .k{font-size:18px;line-height:1.75;letter-spacing:-.2px}
+.verse .e{font-size:16px;line-height:1.7;color:var(--easy);margin-top:4px}
+.mode-krv .e{display:none} .mode-easy .k{display:none} .mode-easy .e{font-size:18px;color:var(--ink);margin-top:0}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.summary{background:var(--bg);border-radius:var(--r-sm);padding:14px 16px;font-size:15px;line-height:1.65;color:#3A3A3C}
+.apply-lead{font-size:16px;line-height:1.65;margin-bottom:14px;font-weight:500}
+.todo{display:flex;align-items:center;gap:14px;background:var(--green-soft);border-radius:var(--r-md);padding:16px;cursor:pointer;user-select:none}
+.todo .ck{width:30px;height:30px;border-radius:50%;border:2px solid #9BC9AE;background:#fff;flex:none;display:grid;place-items:center}
+.todo.done .ck{background:var(--green);border-color:var(--green)}
+.todo .tx{font-size:16px;font-weight:700;line-height:1.45}
+.todo.done .tx{color:var(--green)}
+.status3{display:flex;gap:8px;margin-top:10px}
+.status3 span{flex:1;text-align:center;font-size:13px;font-weight:600;padding:8px 0;border-radius:10px;background:var(--surface-2);color:var(--ink-2)}
+.status3 span.on{background:var(--green);color:#fff}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.more{position:absolute;right:20px;top:20px;color:var(--ink-3)}
+
+/* 하단 내비 */
+.nav{position:absolute;left:0;right:0;bottom:0;height:92px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink-3);text-decoration:none;width:64px}
+.nav a.on{color:var(--ink);font-weight:800}
+.nav a svg{width:26px;height:26px}
+.nav .center{position:relative;top:-34px;width:92px;height:92px;border-radius:50%;background:#F3EEE8;border:6px solid #fff;box-shadow:0 -2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--primary-ink);font-weight:800;font-size:14px}
+.nav .center svg{width:30px;height:30px}
+
+/* 바텀시트 */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:12px 20px 34px;max-height:88%;overflow-y:auto}
+.grab{width:40px;height:5px;border-radius:3px;background:#D1D1D6;margin:0 auto 16px}
+.sheet h2{font-size:22px;font-weight:800;margin-bottom:4px}
+.sheet .hint{font-size:14px;color:var(--ink-2);margin-bottom:18px}
+.grp{margin-bottom:18px}
+.grp .gt{font-size:13px;font-weight:800;color:var(--primary-ink);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:10px 14px;border-radius:var(--r-pill);background:var(--bg);font-size:15px;font-weight:600;color:#3A3A3C}
+.chips span.recent{background:var(--primary-soft);color:var(--primary-ink);outline:1.5px solid var(--primary)}
+.chips span.off{color:var(--ink-3)}
+
+/* 성경 읽기 */
+.bible-head{position:sticky;top:-18px;margin:-18px -18px 10px;padding:18px 18px 14px;background:var(--bg);z-index:2}
+.bh-row{display:flex;justify-content:space-between;align-items:center}
+.bh-row h2{font-size:26px;font-weight:800}
+.vchip{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);padding:7px 12px;font-size:13px;font-weight:700}
+.heading{font-size:15px;font-weight:700;color:var(--primary-ink);text-align:center;margin:10px 0 14px}
+.bv{background:var(--surface);border-radius:var(--r-md);padding:16px 18px;margin-bottom:10px}
+.bv.hl{background:#FFF6DA;outline:2px solid #F2D47E}
+.bv .k{font-size:17px;line-height:1.75}
+.bv .e{font-size:15px;line-height:1.7;color:var(--easy);margin-top:6px;padding-left:2px}
+.bv .n{font-weight:800;font-size:13px;color:var(--primary-ink);margin-right:6px}
+.from-card{display:flex;align-items:center;gap:8px;background:var(--primary-soft);color:var(--primary-ink);border-radius:var(--r-sm);padding:10px 14px;font-size:13px;font-weight:700;margin-bottom:12px}
+
+/* 기록 */
+.prof{display:flex;align-items:center;gap:16px;margin:8px 4px 22px}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--primary-soft);display:grid;place-items:center;font-size:28px}
+.prof h2{font-size:24px;font-weight:800}
+.prof .chip{margin-top:6px;background:var(--surface-2);color:var(--primary-ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-radius:var(--r-lg);padding:20px 8px;margin-bottom:14px;box-shadow:var(--shadow)}
+.stats div{text-align:center}
+.stats b{display:block;font-size:26px;font-weight:800;margin-bottom:4px}
+.stats b.g{color:var(--green)}
+.stats span{font-size:13px;color:var(--ink-2)}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal-h b{font-size:18px;font-weight:800}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:10px;text-align:center}
+.cal .w{font-size:12px;color:var(--ink-2);font-weight:600}
+.cal .d{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink-2)}
+.cal .d i{width:30px;height:30px;border-radius:50%;border:1.5px solid #D1D1D6;display:block}
+.cal .d.full i{background:var(--green);border-color:var(--green)}
+.cal .d.part i{background:linear-gradient(90deg,var(--green) 50%,#fff 50%);border-color:var(--green)}
+.cal .d.read i{background:var(--primary-soft);border-color:var(--primary)}
+.cal .d.tdy span{color:var(--ink);font-weight:800}
+.legend{display:flex;gap:14px;justify-content:center;margin-top:16px;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-2px}
+.hist{display:flex;gap:12px;align-items:center}
+.hist .dt{font-size:12px;color:var(--ink-2);font-weight:700;width:38px;text-align:center}
+.hist .dt b{display:block;font-size:20px;color:var(--ink)}
+.hist .tx b{font-size:15px;display:block;margin-bottom:2px}
+.hist .tx span{font-size:13px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<h1 class="page">말씀에서 천국까지 — UI 시안 v0.2</h1>
+<p class="sub">모바일 390px 기준 · 실제 본문 DB의 마태복음 11:28-30 사용 · 첫 화면의 번역 토글과 체크는 눌러 볼 수 있음</p>
+
+<div class="row">
+
+<!-- ================= 1. 오늘 ================= -->
+<div class="frame-wrap"><div class="frame-label">① 오늘 (기본 화면)</div>
+<div class="phone"><div class="screen">
+  <div class="topbar">
+    <div class="logo">말씀에서 천국까지</div>
+    <div class="tr"><div class="pill-btn" style="padding:8px 13px;font-size:14px">🌱 <span>3일째</span></div>
+    <div class="icon-btn" title="설정"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A3A3C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div></div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile on"><div class="ic">☀️</div><span>오늘의 배움</span></div>
+    <div class="tile"><div class="ic">😮‍💨</div><span>지칠 때</span></div>
+    <div class="tile"><div class="ic">😟</div><span>불안할 때</span></div>
+    <div class="tile"><div class="ic">💭</div><span>지금 내 마음</span></div>
+  </div>
+
+  <div class="title">무거운 짐, 오늘은<br>내려놓아도 괜찮아요</div>
+
+  <div class="week">
+    <div class="days">
+      <div class="day done">월</div><div class="day done">화</div><div class="day today">수</div><div class="day">목</div><div class="day">금</div><div class="day">토</div><div class="day">일</div>
+    </div>
+    <div class="streak">연속 <b>3</b></div>
+  </div>
+
+  <div class="card" id="vcard" style="position:relative">
+    <div class="ref"><h3>마태복음 11:28-30</h3><span class="chip">지칠 때</span></div>
+    <div class="seg" id="seg">
+      <button data-m="both" class="on">대조</button><button data-m="krv">개역개정</button><button data-m="easy">쉬운성경</button>
+    </div>
+    <div id="verses">
+      <div class="verse"><div class="n">28</div><div><div class="k">수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라</div><div class="e">무거운 짐을 지고 지친 사람은 모두 나에게 오너라. 내가 너희를 쉬게 할 것이다.</div></div></div>
+      <div class="verse"><div class="n">29</div><div><div class="k">나는 마음이 온유하고 겸손하니 나의 멍에를 메고 내게 배우라 그리하면 너희 마음이 쉼을 얻으리니</div><div class="e">나는 마음이 온유하고 겸손하니, 나의 멍에를 메고 내게 배워라. 그러면 너희 영혼이 쉼을 얻을 것이다.</div></div></div>
+      <div class="verse"><div class="n">30</div><div><div class="k">이는 내 멍에는 쉽고 내 짐은 가벼움이라 하시니라</div><div class="e">나의 멍에는 쉽고 나의 짐은 가볍다.”</div></div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="label">해석</div>
+    <div class="summary">예수님은 수고하고 무거운 짐 진 사람들에게 내게로 오라, 쉬게 하겠다고 하셨습니다.</div>
+  </div>
+
+  <div class="card" style="position:relative">
+    <svg class="more" width="22" height="22" viewBox="0 0 24 24" fill="#AEAEB2"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+    <div class="label">오늘의 적용</div>
+    <div class="apply-lead">예수님께서는 지친 사람들에게 내게로 오라고 하셨습니다. 이 말씀대로 오늘 예수님께 나아가 쉬십시오.</div>
+    <div class="todo" id="todo"><div class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div><div class="tx">휴대폰 없이 30분 산책(또는 러닝)하며 마음속 짐을 예수님께 하나씩 말하기</div></div>
+    <div class="status3" id="st"><span>못 했어요</span><span>조금 했어요</span><span>했어요</span></div>
+    <div class="actions">
+      <button class="btn ghost">앞뒤 문맥 보기</button>
+      <button class="btn ghost">다른 말씀 (2)</button>
+    </div>
+  </div>
+</div>
+<nav class="nav">
+  <a class="on"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>오늘</a>
+  <a><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.4 3.2 4.5 7 4.5c2.1 0 3.5 1.1 5 2.8 1.5-1.7 2.9-2.8 5-2.8 3.8 0 6 3.9 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>마음</a>
+  <div class="center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>성경</div>
+  <a><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18" stroke="#fff" stroke-width="2"/><rect x="7" y="2" width="2" height="4" rx="1"/><rect x="15" y="2" width="2" height="4" rx="1"/></svg>기록</a>
+  <a><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c.8-4.3 4.2-6.5 8.5-6.5s7.7 2.2 8.5 6.5z"/></svg>나</a>
+</nav>
+</div></div>
+
+<!-- ================= 2. 마음 선택 ================= -->
+<div class="frame-wrap"><div class="frame-label">② 지금 내 마음 (바텀시트)</div>
+<div class="phone"><div class="screen" style="filter:blur(1px)">
+  <div class="topbar"><div class="logo">말씀에서 천국까지</div><div class="tr"><div class="pill-btn" style="padding:8px 13px;font-size:14px">🌱 <span>3일째</span></div><div class="icon-btn"></div></div></div>
+  <div class="tiles"><div class="tile"><div class="ic">☀️</div><span>오늘의 배움</span></div><div class="tile"><div class="ic">😮‍💨</div><span>지칠 때</span></div><div class="tile"><div class="ic">😟</div><span>불안할 때</span></div><div class="tile on"><div class="ic">💭</div><span>지금 내 마음</span></div></div>
+  <div class="title">무거운 짐, 오늘은<br>내려놓아도 괜찮아요</div>
+</div>
+<div class="dim"></div>
+<div class="sheet">
+  <div class="grab"></div>
+  <h2>지금 내 마음은?</h2>
+  <div class="hint">고르면 그 마음에 맞는 말씀과 적용을 보여 드려요</div>
+  <div class="grp"><div class="gt">최근</div><div class="chips"><span class="recent">지칠 때</span><span class="recent">불안·걱정될 때</span><span class="recent">화날 때</span></div></div>
+  <div class="grp"><div class="gt">마음·감정</div><div class="chips"><span>기쁠 때</span><span>감사할 때</span><span>슬플 때</span><span>화날 때</span><span>감정을 다스리고 싶을 때</span><span>불안·걱정될 때</span><span>외로울 때</span><span>지칠 때</span><span>두려울 때</span><span>상처받았을 때</span><span>비교·질투가 날 때</span></div></div>
+  <div class="grp"><div class="gt">관계</div><div class="chips"><span>관계가 힘들 때</span><span>용서가 안 될 때</span><span>가족과 갈등이 있을 때</span></div></div>
+  <div class="grp"><div class="gt">신앙</div><div class="chips"><span>유혹이 있을 때</span><span>죄책감이 들 때</span><span>교만해질 때</span><span>믿음이 흔들릴 때</span><span>기도가 안 될 때</span><span>기다림이 길 때</span></div></div>
+  <div class="grp"><div class="gt">삶의 상황</div><div class="chips"><span>결정을 앞두고</span><span>실패했을 때</span><span>일·직장이 힘들 때</span><span>돈 걱정이 될 때</span><span class="off">몸이 아플 때 · 준비 중</span></div></div>
+</div>
+</div></div>
+
+<!-- ================= 3. 성경 읽기 ================= -->
+<div class="frame-wrap"><div class="frame-label">③ 성경 읽기 (앞뒤 문맥 보기)</div>
+<div class="phone"><div class="screen">
+  <div class="bible-head">
+    <div class="bh-row"><h2>마태복음 11장</h2><span class="vchip">개역개정 | 쉬운성경 ▾</span></div>
+  </div>
+  <div class="from-card">← 오늘의 말씀으로 돌아가기 · 28-30절</div>
+  <div class="heading">짐 진 자들아 내게로 오라</div>
+  <div class="bv"><div class="k"><span class="n">25</span>그 때에 예수께서 대답하여 이르시되 천지의 주재이신 아버지여 이것을 지혜롭고 슬기 있는 자들에게는 숨기시고 어린 아이들에게는 나타내심을 감사하나이다</div><div class="e">그 때에 예수님께서 대답하여 말씀하셨습니다. “하늘과 땅의 주인이신 아버지, 이것들을 지혜롭고 영리한 사람에게는 감추시고, 어린아이들에게는 보여 주셨으니 감사합니다.</div></div>
+  <div class="bv"><div class="k"><span class="n">26</span>옳소이다 이렇게 된 것이 아버지의 뜻이니이다</div><div class="e">그렇습니다. 아버지, 이것이 아버지께서 기뻐하시는 뜻입니다.”</div></div>
+  <div class="bv"><div class="k"><span class="n">27</span>내 아버지께서 모든 것을 내게 주셨으니 아버지 외에는 아들을 아는 자가 없고 아들과 또 아들의 소원대로 계시를 받는 자 외에는 아버지를 아는 자가 없느니라</div><div class="e">“나의 아버지께서 내게 모든 것을 주셨다. 아버지 외에는 아들을 아는 이가 없고, 아들과 아들이 나타내 주고자 하는 사람 외에는 아버지를 아는 이가 없다.</div></div>
+  <div class="bv hl"><div class="k"><span class="n">28</span>수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라</div><div class="e">무거운 짐을 지고 지친 사람은 모두 나에게 오너라. 내가 너희를 쉬게 할 것이다.</div></div>
+  <div class="bv hl"><div class="k"><span class="n">29</span>나는 마음이 온유하고 겸손하니 나의 멍에를 메고 내게 배우라 그리하면 너희 마음이 쉼을 얻으리니</div><div class="e">나는 마음이 온유하고 겸손하니, 나의 멍에를 메고 내게 배워라. 그러면 너희 영혼이 쉼을 얻을 것이다.</div></div>
+  <div class="bv hl"><div class="k"><span class="n">30</span>이는 내 멍에는 쉽고 내 짐은 가벼움이라 하시니라</div><div class="e">나의 멍에는 쉽고 나의 짐은 가볍다.”</div></div>
+</div>
+<nav class="nav">
+  <a><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>오늘</a>
+  <a><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.4 3.2 4.5 7 4.5c2.1 0 3.5 1.1 5 2.8 1.5-1.7 2.9-2.8 5-2.8 3.8 0 6 3.9 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>마음</a>
+  <div class="center" style="background:var(--primary);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>성경</div>
+  <a><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18" stroke="#fff" stroke-width="2"/><rect x="7" y="2" width="2" height="4" rx="1"/><rect x="15" y="2" width="2" height="4" rx="1"/></svg>기록</a>
+  <a><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c.8-4.3 4.2-6.5 8.5-6.5s7.7 2.2 8.5 6.5z"/></svg>나</a>
+</nav>
+</div></div>
+
+<!-- ================= 4. 기록 ================= -->
+<div class="frame-wrap"><div class="frame-label">④ 기록</div>
+<div class="phone"><div class="screen">
+  <div class="prof"><div class="avatar">🌿</div><div><h2>나의 걸음</h2><span class="chip">+ 내 마음에 남은 구절</span></div></div>
+  <div class="stats">
+    <div><b class="g">🌱 3</b><span>연속일</span></div>
+    <div><b>12</b><span>최대 연속</span></div>
+    <div><b>27</b><span>누적 실천</span></div>
+  </div>
+  <div class="card">
+    <div class="cal-h"><span>‹</span><b>2026년 11월</b><span>›</span></div>
+    <div class="cal">
+      <div class="w">월</div><div class="w">화</div><div class="w">수</div><div class="w">목</div><div class="w">금</div><div class="w">토</div><div class="w">일</div>
+      <div></div><div></div><div></div><div></div><div></div><div></div>
+      <div class="d read"><i></i><span>1</span></div>
+      <div class="d full"><i></i><span>2</span></div><div class="d full"><i></i><span>3</span></div><div class="d part"><i></i><span>4</span></div><div class="d full"><i></i><span>5</span></div><div class="d"><i></i><span>6</span></div><div class="d read"><i></i><span>7</span></div><div class="d"><i></i><span>8</span></div>
+      <div class="d full"><i></i><span>9</span></div><div class="d full"><i></i><span>10</span></div><div class="d full"><i></i><span>11</span></div><div class="d part"><i></i><span>12</span></div><div class="d full"><i></i><span>13</span></div><div class="d full"><i></i><span>14</span></div><div class="d full"><i></i><span>15</span></div>
+      <div class="d full"><i></i><span>16</span></div><div class="d full"><i></i><span>17</span></div><div class="d full"><i></i><span>18</span></div><div class="d full"><i></i><span>19</span></div><div class="d full"><i></i><span>20</span></div><div class="d"><i></i><span>21</span></div><div class="d"><i></i><span>22</span></div>
+      <div class="d read"><i></i><span>23</span></div><div class="d"><i></i><span>24</span></div><div class="d"><i></i><span>25</span></div><div class="d"><i></i><span>26</span></div><div class="d"><i></i><span>27</span></div><div class="d full"><i></i><span>28</span></div><div class="d full"><i></i><span>29</span></div>
+      <div class="d tdy part"><i></i><span>30</span></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--green)"></i>실천함</span><span><i style="background:linear-gradient(90deg,var(--green) 50%,#fff 50%);border:1px solid var(--green)"></i>조금</span><span><i style="background:var(--primary-soft);border:1px solid var(--primary)"></i>읽기만</span></div>
+  </div>
+  <div class="card">
+    <div class="label">지난 말씀</div>
+    <div class="hist"><div class="dt">11월<b>29</b></div><div class="tx"><b>빌립보서 4:6-7</b><span>✓ 감사한 일 3가지 소리 내어 말하기</span></div></div>
+  </div>
+</div>
+<nav class="nav">
+  <a><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>오늘</a>
+  <a><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.4 3.2 4.5 7 4.5c2.1 0 3.5 1.1 5 2.8 1.5-1.7 2.9-2.8 5-2.8 3.8 0 6 3.9 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>마음</a>
+  <div class="center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>성경</div>
+  <a class="on"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18" stroke="#fff" stroke-width="2"/><rect x="7" y="2" width="2" height="4" rx="1"/><rect x="15" y="2" width="2" height="4" rx="1"/></svg>기록</a>
+  <a><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c.8-4.3 4.2-6.5 8.5-6.5s7.7 2.2 8.5 6.5z"/></svg>나</a>
+</nav>
+</div></div>
+
+</div>
+
+<script>
+const seg=document.getElementById('seg'), vs=document.getElementById('verses');
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  vs.className=b.dataset.m==='both'?'':'mode-'+b.dataset.m;});
+const todo=document.getElementById('todo'), st=document.getElementById('st');
+todo.addEventListener('click',()=>{todo.classList.toggle('done');
+  st.querySelectorAll('span').forEach((s,i)=>s.classList.toggle('on',todo.classList.contains('done')&&i===2));});
+st.addEventListener('click',e=>{const s=e.target.closest('span');if(!s)return;
+  st.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x===s));
+  todo.classList.toggle('done',s===st.lastElementChild);});
+</script>
+</body>
+</html>

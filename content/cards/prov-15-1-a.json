@@ -1,0 +1,21 @@
+{
+  "id": "prov-15-1-a",
+  "ref": { "b": 20, "c": 15, "from": 1, "to": 1 },
+  "categories": ["today", "anger", "selfcontrol", "relationship"],
+  "summary": "잠언은 부드러운 대답은 분노를 가라앉히고, 거친 말은 화를 더 돋운다고 말합니다.",
+  "applications": [
+    {
+      "lead": "잠언은 부드러운 대답이 분노를 가라앉힌다고 말합니다. 이 말씀대로 오늘 대답을 부드럽게 하십시오.",
+      "action": "화가 나는 말을 들으면 대답하기 전에 속으로 10초 세고, 목소리를 낮춰 대답하기",
+      "metric": { "type": "once", "value": 1 }
+    },
+    {
+      "lead": "잠언은 거친 말이 화를 돋운다고 말합니다. 이 말씀대로 오늘 거친 말을 멈추십시오.",
+      "action": "최근 날카롭게 대했던 사람 1명을 정해 오늘 부드러운 말로 먼저 말 걸기",
+      "metric": { "type": "person", "value": 1 }
+    }
+  ],
+  "reviewed": false,
+  "reviewer": "",
+  "notes": "샘플 카드. 본문 대조 후 검수 필요."
+}

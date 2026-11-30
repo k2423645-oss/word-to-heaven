@@ -1,0 +1,19 @@
+# 의존성·빌드
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+.vite/
+
+# 성경 본문 (개인 전용, 커밋·배포 금지 — CLAUDE.md 규칙 6, SPEC 8장)
+data/bible/
+# 쉬운성경 빈 절 보충 파일 (개역개정·쉬운성경 본문 포함)
+data/easy-patch.json
+
+# 환경·로컬 설정
+.env
+.env.*
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+*.log
