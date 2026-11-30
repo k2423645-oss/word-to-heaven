@@ -15,3 +15,36 @@ export function getLastChapter(): { b: number; c: number } | null {
   return m ? { b: Number(m[1]), c: Number(m[2]) } : null
 }
 export const setLastChapter = (b: number, c: number) => localStorage.setItem(LAST_KEY, `${b}/${c}`)
+
+// ───────── 오늘 화면 ─────────
+
+const SALT_KEY = 'wth:salt'
+const MOODS_KEY = 'wth:recentMoods'
+
+/** 기기마다 다른 값 — 오늘의 말씀 순서를 기기별로 다르게 (SPEC 4.1 deviceSalt) */
+export function getDeviceSalt(): string {
+  let s = localStorage.getItem(SALT_KEY)
+  if (!s) {
+    const a = new Uint32Array(2)
+    crypto.getRandomValues(a)
+    s = Array.from(a, (n) => n.toString(36)).join('')
+    localStorage.setItem(SALT_KEY, s)
+  }
+  return s
+}
+
+/** 최근 고른 마음 (최신순, 최대 3개) */
+export function getRecentMoods(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(MOODS_KEY) ?? '[]')
+    return Array.isArray(v) ? v.filter((x) => typeof x === 'string').slice(0, 3) : []
+  } catch {
+    return []
+  }
+}
+
+export function pushRecentMood(id: string): string[] {
+  const next = [id, ...getRecentMoods().filter((x) => x !== id)].slice(0, 3)
+  localStorage.setItem(MOODS_KEY, JSON.stringify(next))
+  return next
+}

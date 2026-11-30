@@ -1,10 +1,13 @@
 import Dexie, { type Table } from 'dexie'
 import type { BibleMeta, BibleVersion, StoredBook, StoredVerse } from '../types/bible'
+import type { ShownEntry } from '../lib/selectCard'
 
 export class AppDB extends Dexie {
   verses!: Table<StoredVerse, [string, number, number, number]>
   books!: Table<StoredBook, [string, number]>
   bibleMeta!: Table<BibleMeta, string>
+  /** 오늘 화면에 보여 준 카드 기록 (선택 로직용). 실천 체크 저장은 STEP 6 */
+  shown!: Table<ShownEntry, [string, string, number]>
 
   constructor(name = 'word-to-heaven') {
     super(name)
@@ -13,6 +16,9 @@ export class AppDB extends Dexie {
       verses: '[version+b+c+v], [version+b+c]',
       books: '[version+b]',
       bibleMeta: 'version',
+    })
+    this.version(2).stores({
+      shown: '[date+category+reroll], date, cardId',
     })
   }
 }

@@ -73,6 +73,14 @@ describe('checkCard', () => {
     expect(checkCard(c, ctx())).toContain('applications[0]: 없는 카테고리 nope2')
   })
 
+  it('공용 카테고리 태그는 3개 이하, 전용 적용이 붙은 태그는 세지 않는다', () => {
+    const four = base({ categories: ['today', 'anger', 'sick', 'tired'] })
+    expect(checkCard(four, ctx()).join()).toMatch(/공용 카테고리 4개 \(최대 3개\)/)
+    // sick 전용 적용을 붙이면 공용은 today·anger·tired 3개 → 통과
+    four.applications.push({ ...four.applications[0], action: '오늘 1시간 일찍 쉬기', categories: ['sick'] })
+    expect(checkCard(four, ctx())).toEqual([])
+  })
+
   it('summary 금지 표현', () => {
     for (const s of ['이것은 빛을 상징합니다', '쉼을 의미합니다', '영적 전쟁입니다', '당신은 복을 받습니다', '반드시 잘 될 것입니다']) {
       expect(checkCard(base({ summary: s }), ctx()).join()).toMatch(/summary 금지 표현/)

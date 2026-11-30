@@ -1,22 +1,100 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import BibleMissingNotice from '../components/BibleMissingNotice'
+import { CATEGORIES, CATEGORY, hasCards } from '../content/content'
 import { useBibleStatus } from '../db/useBibleStatus'
+import { useTodayPick } from '../db/useTodayPick'
+import { getRecentMoods, pushRecentMood } from '../lib/readingPrefs'
+import { TODAY } from '../lib/selectCard'
+import { goBack, navigate } from '../lib/useRoute'
 import type { BibleVersion } from '../types/bible'
+import ApplyCard from './today/ApplyCard'
+import CategoryTiles from './today/CategoryTiles'
+import MoodSheet from './today/MoodSheet'
+import TopBar from './today/TopBar'
+import WeekBar from './today/WeekBar'
+import WordCard from './today/WordCard'
 
 interface Props {
-  onGoImport: () => void
+  /** URL ?c= 카테고리 (없으면 오늘의 배움) */
+  cat?: string
+  sheetOpen: boolean
 }
 
-/** 오늘 — 카드 기능은 다음 단계. 지금은 본문이 없을 때 가져오기 안내만 (SPEC 7.1). */
-export default function TodayScreen({ onGoImport }: Props) {
+// STEP 6에서 기록과 연결
+const STREAK_PLACEHOLDER = 0
+
+/** 오늘 — SPEC 3.1·3.2, DESIGN.md 4장 ①② */
+export default function TodayScreen({ cat, sheetOpen }: Props) {
   const status = useBibleStatus()
+  const category = cat && CATEGORY.has(cat) && hasCards(cat) ? cat : TODAY
+  const [recent, setRecent] = useState(getRecentMoods)
+
+  // URL로 바로 들어온 마음도 '최근'에 넣는다
+  useEffect(() => {
+    if (category !== TODAY) setRecent(pushRecentMood(category))
+  }, [category])
+
+  // 타일: 오늘의 배움 + 최근 고른 마음 2개 (없으면 카드가 있는 마음으로 채움)
+  const tileIds = useMemo(() => {
+    const fill = CATEGORIES.filter((c) => c.id !== TODAY && hasCards(c.id)).map((c) => c.id)
+    const moods = [...recent.filter(hasCards), ...fill.filter((id) => !recent.includes(id))].slice(0, 2)
+    return [TODAY, ...moods]
+  }, [recent])
+
+  const today = useTodayPick(category)
+  const select = (id: string) => navigate({ name: 'today', ...(id === TODAY ? {} : { cat: id }) }, { replace: true })
+  const closeSheet = useCallback(() => goBack({ name: 'today', cat }), [cat])
+
   const missing = (['krv', 'easy'] as BibleVersion[]).filter((v) => status && !status[v])
+  const meta = CATEGORY.get(category)!
+  const pick = today?.pick
 
   return (
     <div>
-      <div className="mb-[18px] flex items-center">
-        <div className="text-logo font-extrabold text-primary-ink">말씀에서 천국까지</div>
-      </div>
-      {status !== null && missing.length > 0 && <BibleMissingNotice missing={missing} onGoImport={onGoImport} />}
+      <TopBar streak={STREAK_PLACEHOLDER} />
+      <CategoryTiles
+        ids={tileIds}
+        active={category}
+        sheetOpen={sheetOpen}
+        onSelect={select}
+        onOpenSheet={() => navigate({ name: 'heart', cat })}
+      />
+
+      <h1 className="mx-1 mt-1.5 mb-[18px] text-title font-extrabold">{meta.headline}</h1>
+      <WeekBar streak={STREAK_PLACEHOLDER} />
+
+      {status !== null && missing.length === 2 ? (
+        <BibleMissingNotice missing={missing} onGoImport={() => navigate({ name: 'me' })} />
+      ) : today && !pick ? (
+        <div className="rounded-card bg-surface p-card text-ink-2 shadow-card">아직 이 카테고리에 준비된 말씀이 없습니다.</div>
+      ) : (
+        pick && (
+          // md 이상: 말씀 | 적용 2단
+          <div className="md:grid md:grid-cols-2 md:items-start md:gap-3.5">
+            <WordCard card={pick.card} chipLabel={meta.label} />
+            <ApplyCard
+              app={pick.card.applications[pick.appIndex]}
+              left={today.left}
+              onNext={today.next}
+              onContext={() => {
+                const { b, c, from, to } = pick.card.ref
+                navigate({ name: 'bible', b, c, hl: { from, to }, from: 'today' })
+              }}
+            />
+          </div>
+        )
+      )}
+
+      {sheetOpen && (
+        <MoodSheet
+          recent={recent}
+          onClose={closeSheet}
+          onPick={(id) => {
+            setRecent(pushRecentMood(id))
+            select(id)
+          }}
+        />
+      )}
     </div>
   )
 }

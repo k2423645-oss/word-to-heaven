@@ -7,6 +7,14 @@ describe('parseRoute', () => {
     expect(parseRoute('/me')).toEqual({ name: 'me' })
     expect(parseRoute('/없는경로')).toEqual({ name: 'today' })
   })
+  it('오늘 화면 카테고리', () => {
+    expect(parseRoute('/', '?c=anger')).toEqual({ name: 'today', cat: 'anger' })
+    expect(parseRoute('/heart', '?c=tired')).toEqual({ name: 'heart', cat: 'tired' })
+    expect(parseRoute('/', '?c=today')).toEqual({ name: 'today' })
+    expect(parseRoute('/', '?c=<script>')).toEqual({ name: 'today' })
+    expect(buildPath({ name: 'today', cat: 'anger' })).toBe('/?c=anger')
+    expect(buildPath({ name: 'heart' })).toBe('/heart')
+  })
   it('성경: 책 목록 → 장 목록 → 본문', () => {
     expect(parseRoute('/bible')).toEqual({ name: 'bible' })
     expect(parseRoute('/bible/49')).toEqual({ name: 'bible', b: 49 })

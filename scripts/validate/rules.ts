@@ -8,6 +8,18 @@ export const MAX_SUMMARY = 80
 export const MIN_APPS = 3
 export const MAX_APPS = 5
 export const SIMILARITY_LIMIT = 0.8
+export const MAX_SHARED_CATEGORIES = 3
+
+/**
+ * 공용 카테고리 태그: 카드 categories 중 어떤 applications[].categories에도 붙지 않은 것.
+ * (전용 적용이 있는 카테고리는 다른 카테고리 작업에서 덧붙인 것이라 개수 제한에서 뺀다)
+ */
+export function sharedCategories(card: Pick<Card, 'categories' | 'applications'>): string[] {
+  const dedicated = new Set<string>()
+  if (Array.isArray(card.applications))
+    for (const a of card.applications) if (Array.isArray(a?.categories)) a.categories.forEach((c) => dedicated.add(c))
+  return card.categories.filter((c) => !dedicated.has(c))
+}
 
 /** 본문 DB에서 만든 장 색인: "b:c" → 그 장의 절 범위 목록 [v, ve] */
 export type ChapterIndex = Map<string, Array<[number, number]>>
@@ -86,6 +98,10 @@ export function checkCard(raw: unknown, ctx: RuleContext, fileId?: string): stri
     errs.push('categories가 비어 있습니다')
   } else {
     for (const c of card.categories) if (!ctx.categoryIds.has(c)) errs.push(`없는 카테고리: ${c}`)
+    // 공용 태그 = 어떤 applications[].categories에도 붙지 않은 카드 태그 (CONTENT_GUIDE 5장)
+    const shared = sharedCategories(card)
+    if (shared.length > MAX_SHARED_CATEGORIES)
+      errs.push(`공용 카테고리 ${shared.length}개 (최대 ${MAX_SHARED_CATEGORIES}개): ${shared.join(', ')}`)
   }
 
   // summary

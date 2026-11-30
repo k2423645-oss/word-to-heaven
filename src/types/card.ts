@@ -48,11 +48,18 @@ export interface Card {
   notes?: string
 }
 
+/** '지금 내 마음' 바텀시트 그룹 (SPEC 3.1) */
+export type CategoryGroup = 'default' | 'emotion' | 'relation' | 'faith' | 'life'
+
 /** content/categories.json 항목 */
 export interface Category {
   id: string
   label: string
+  /** 타일(76px)용 짧은 이름. 없으면 label */
+  short?: string
   emoji: string
+  /** 오늘 화면 큰 제목 */
   headline: string
+  group: CategoryGroup
   default?: boolean
 }
