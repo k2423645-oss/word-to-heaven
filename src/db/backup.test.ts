@@ -27,6 +27,10 @@ afterEach(async () => {
 })
 
 async function seed(d: AppDB) {
+  await d.reads.bulkPut([
+    { date: '2026-11-29', cardId: 'phil-4-6-7-a', readAt: 1 },
+    { date: '2026-11-30', cardId: 'jas-1-19-20-a', readAt: 2 },
+  ])
   await d.practice.bulkPut([
     { date: '2026-11-29', cardId: 'phil-4-6-7-a', appIndex: 2, status: 'done', updatedAt: 1 },
     { date: '2026-11-30', cardId: 'jas-1-19-20-a', appIndex: 0, status: 'partial', updatedAt: 2 },
@@ -44,6 +48,7 @@ async function seed(d: AppDB) {
 }
 
 const snapshot = async (d: AppDB) => ({
+  reads: await d.reads.toArray(),
   practice: await d.practice.toArray(),
   shown: await d.shown.toArray(),
   hidden: await d.hidden.toArray(),
@@ -85,11 +90,20 @@ describe('백업/복원', () => {
     await seed(d)
     const text = JSON.stringify(await exportBackup(d, memoryStore(), KEYS))
     await d.practice.put({ date: '2026-12-01', cardId: 'new', appIndex: 0, status: 'done', updatedAt: 3 })
+    await d.reads.put({ date: '2026-12-01', cardId: 'new', readAt: 3 })
     const parsed = parseBackup(text)
     if (!parsed.ok) throw new Error(parsed.error)
     await restoreBackup(d, parsed.data, memoryStore(), KEYS)
     expect(await d.practice.get(['2026-12-01', 'new', 0])).toBeUndefined()
     expect(await d.practice.count()).toBe(2)
+    expect(await d.reads.get(['2026-12-01', 'new'])).toBeUndefined()
+    expect(await d.reads.count()).toBe(2)
+  })
+
+  it('읽음 기록이 없는 예전(version 1) 백업도 가져온다', () => {
+    const old = { app: 'word-to-heaven', version: 1, exportedAt: '2026-11-30T00:00:00Z', practice: [], shown: [], hidden: [], settings: {} }
+    const parsed = parseBackup(JSON.stringify(old))
+    expect(parsed.ok && parsed.data.reads).toEqual([])
   })
 
   it('잘못된 파일은 거부', () => {

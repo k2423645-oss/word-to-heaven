@@ -165,6 +165,21 @@ describe('적용 선택', () => {
   })
 })
 
+describe('적용이 없는 카드 (말씀·해석만)', () => {
+  it('풀에 들어가고, 숨김 정보가 있어도 뽑힌다 (appIndex 0)', () => {
+    const plain = card('plain', ['today', 'joy'], [])
+    const hidden = { cards: new Set<string>(), apps: new Set<string>() }
+    expect(poolFor([plain], 'joy', hidden).map((c) => c.id)).toEqual(['plain'])
+    const p = pickCard({ cards: [plain], category: 'joy', date: '2026-12-01', salt: 's', history: [], hidden })
+    expect(p).toEqual({ card: plain, appIndex: 0 })
+  })
+
+  it('카드를 숨기면 빠진다', () => {
+    const plain = card('plain', ['today'], [])
+    expect(poolFor([plain], 'today', { cards: new Set(['plain']), apps: new Set() })).toEqual([])
+  })
+})
+
 describe('rerollsLeft', () => {
   it('오늘의 배움만 하루 2회, 감정 탭은 제한 없음', () => {
     expect(rerollsLeft('today', 0)).toBe(2)

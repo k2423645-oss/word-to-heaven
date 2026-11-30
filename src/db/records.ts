@@ -1,20 +1,19 @@
 // 기록 읽기·쓰기 (화면용 훅 + 저장 함수)
 import { CARDS } from '../content/content'
-import { currentStreak, hiddenKey, maxStreak, toHiddenSets, totalPractice, type HiddenSets, type PracticeStatus } from '../lib/records'
+import { currentStreak, hiddenKey, maxStreak, toHiddenSets, type HiddenSets } from '../lib/records'
 import { db } from './db'
 import { useLive } from './useLive'
 
-/** 실천 상태 저장. null이면 기록 삭제 */
-export async function setPractice(date: string, cardId: string, appIndex: number, status: PracticeStatus | null) {
-  if (status === null) await db.practice.delete([date, cardId, appIndex])
-  else await db.practice.put({ date, cardId, appIndex, status, updatedAt: Date.now() })
+// 적용(실천) 화면은 잠시 빼 두었다 (2026-12-01 사용자 결정). 지난 실천 기록(db.practice)은 지우지 않고 백업에만 남긴다.
+
+/** 말씀 읽음 체크 저장/해제 */
+export async function setRead(date: string, cardId: string, read: boolean) {
+  if (read) await db.reads.put({ date, cardId, readAt: Date.now() })
+  else await db.reads.delete([date, cardId])
 }
 
-export function usePractice(date: string, cardId?: string, appIndex?: number): PracticeStatus | null | undefined {
-  return useLive(
-    async () => (cardId === undefined || appIndex === undefined ? null : ((await db.practice.get([date, cardId, appIndex]))?.status ?? null)),
-    [date, cardId, appIndex],
-  )
+export function useRead(date: string, cardId?: string): boolean | undefined {
+  return useLive(async () => (cardId === undefined ? false : !!(await db.reads.get([date, cardId]))), [date, cardId])
 }
 
 /** 말씀을 연 날 = 오늘 화면에 카드를 보여 준 날 (SPEC 4.3) */
@@ -25,13 +24,15 @@ export function useOpenedDays(): Set<string> | undefined {
 export function useStats(today: string) {
   return useLive(async () => {
     const opened = new Set((await db.shown.orderBy('date').uniqueKeys()) as string[])
-    const practices = await db.practice.toArray()
+    const reads = await db.reads.toArray()
     return {
       opened,
-      practices,
+      reads,
+      readDays: new Set(reads.map((r) => r.date)),
       streak: currentStreak(opened, today),
       best: maxStreak(opened),
-      total: totalPractice(practices),
+      /** 누적 읽은 말씀 수 */
+      total: reads.length,
     }
   }, [today])
 }

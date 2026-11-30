@@ -22,7 +22,7 @@ export default function BackupRestore() {
     a.click()
     a.remove()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-    setMessage({ ok: true, text: `내보냈습니다: 실천 ${data.practice.length}개 · 본 기록 ${data.shown.length}개 · 숨긴 카드 ${data.hidden.length}개` })
+    setMessage({ ok: true, text: `내보냈습니다: 읽음 ${data.reads.length}개 · 본 기록 ${data.shown.length}개 · 숨긴 카드 ${data.hidden.length}개` })
   }
 
   async function onFile(files: FileList | null) {
@@ -76,7 +76,7 @@ export default function BackupRestore() {
             이 기기의 실천 기록·본 기록·숨긴 카드·설정이 모두 백업 파일 내용으로 바뀝니다. 되돌릴 수 없습니다.
           </p>
           <p className="mt-2 rounded-box bg-bg px-3 py-2 text-[15px]">
-            {pending.exportedAt.slice(0, 10)} 백업 · 실천 {pending.practice.length}개 · 본 기록 {pending.shown.length}개 · 숨긴 카드 {pending.hidden.length}개
+            {pending.exportedAt.slice(0, 10)} 백업 · 읽음 {pending.reads.length}개 · 본 기록 {pending.shown.length}개 · 숨긴 카드 {pending.hidden.length}개
           </p>
         </ConfirmDialog>
       )}

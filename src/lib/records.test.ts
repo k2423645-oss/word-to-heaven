@@ -7,10 +7,8 @@ import {
   maxStreak,
   monthGrid,
   toHiddenSets,
-  totalPractice,
   weekOf,
   type HiddenEntry,
-  type PracticeEntry,
 } from './records'
 import { localDate, pickCard, poolFor, type ShownEntry } from './selectCard'
 
@@ -60,23 +58,14 @@ describe('연속일 (말씀을 연 날 기준)', () => {
   })
 })
 
-describe('실천 기록 → 달력·누적', () => {
-  const p = (date: string, status: PracticeEntry['status'], cardId = 'a'): PracticeEntry => ({
-    date, cardId, appIndex: 0, status, updatedAt: 0,
-  })
-
-  it('했어요 > 조금 > 읽기만 > 없음', () => {
-    const practices = [p('2026-11-01', 'done'), p('2026-11-01', 'partial', 'b'), p('2026-11-02', 'partial'), p('2026-11-03', 'none')]
-    const opened = set('2026-11-01', '2026-11-02', '2026-11-04')
-    expect(dayMark('2026-11-01', opened, practices)).toBe('full')
-    expect(dayMark('2026-11-02', opened, practices)).toBe('part')
-    expect(dayMark('2026-11-03', opened, practices)).toBe('read') // 못 했어요
-    expect(dayMark('2026-11-04', opened, practices)).toBe('read') // 열기만
-    expect(dayMark('2026-11-05', opened, practices)).toBe('none')
-  })
-
-  it('누적 실천 = 했어요 + 조금 했어요', () => {
-    expect(totalPractice([p('2026-11-01', 'done'), p('2026-11-02', 'partial'), p('2026-11-03', 'none')])).toBe(2)
+describe('읽음 체크 → 달력', () => {
+  it('읽었어요 > 열기만 > 없음', () => {
+    const opened = set('2026-11-01', '2026-11-02')
+    const readDays = set('2026-11-01', '2026-11-03')
+    expect(dayMark('2026-11-01', opened, readDays)).toBe('read')
+    expect(dayMark('2026-11-02', opened, readDays)).toBe('open')
+    expect(dayMark('2026-11-03', opened, readDays)).toBe('read') // 지난 날을 기록 화면에서 체크한 경우
+    expect(dayMark('2026-11-04', opened, readDays)).toBe('none')
   })
 
   it('이번 주 월~일, 월 달력', () => {

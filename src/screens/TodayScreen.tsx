@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import BibleMissingNotice from '../components/BibleMissingNotice'
 import { CATEGORIES, CATEGORY, hasCards } from '../content/content'
-import { hideApp, hideCard, setPractice, usePractice, useStats } from '../db/records'
+import { hideCard, setRead, useRead, useStats } from '../db/records'
 import { useBibleStatus } from '../db/useBibleStatus'
 import { useTodayPick } from '../db/useTodayPick'
 import { getRecentMoods, pushRecentMood } from '../lib/readingPrefs'
@@ -9,9 +9,9 @@ import { TODAY } from '../lib/selectCard'
 import { useToday } from '../lib/useToday'
 import { goBack, navigate } from '../lib/useRoute'
 import type { BibleVersion } from '../types/bible'
-import ApplyCard from './today/ApplyCard'
 import CategoryTiles from './today/CategoryTiles'
 import MoodSheet from './today/MoodSheet'
+import ReadCard from './today/ReadCard'
 import TopBar from './today/TopBar'
 import WeekBar from './today/WeekBar'
 import WordCard from './today/WordCard'
@@ -46,7 +46,7 @@ export default function TodayScreen({ cat, sheetOpen }: Props) {
   // 본문이 있어 카드를 실제로 보여 줄 때만 '말씀을 연 날'로 기록
   const todayPick = useTodayPick(category, today, status !== null && missing.length < 2)
   const pick = todayPick?.pick
-  const practice = usePractice(today, pick?.card.id, pick?.appIndex)
+  const read = useRead(today, pick?.card.id)
 
   const select = (id: string) => navigate({ name: 'today', ...(id === TODAY ? {} : { cat: id }) }, { replace: true })
   const closeSheet = useCallback(() => goBack({ name: 'today', cat }), [cat])
@@ -77,13 +77,12 @@ export default function TodayScreen({ cat, sheetOpen }: Props) {
       ) : (
         pick &&
         todayPick && (
-          // md 이상: 말씀 | 적용 2단
-          <div className="md:grid md:grid-cols-2 md:items-start md:gap-3.5">
+          // md 이상: 말씀 | 읽기 체크 2단
+          <div className="md:grid md:grid-cols-[minmax(0,1fr)_320px] md:items-start md:gap-3.5">
             <WordCard card={pick.card} chipLabel={meta.label} />
-            <ApplyCard
-              app={pick.card.applications[pick.appIndex]}
-              status={practice ?? null}
-              onStatus={(s) => void setPractice(today, pick.card.id, pick.appIndex, s)}
+            <ReadCard
+              read={read}
+              onRead={(r) => void setRead(today, pick.card.id, r)}
               left={todayPick.left}
               onNext={todayPick.next}
               onContext={() => {
@@ -91,7 +90,6 @@ export default function TodayScreen({ cat, sheetOpen }: Props) {
                 navigate({ name: 'bible', b, c, hl: { from, to }, from: 'today' })
               }}
               onHideCard={() => void hideCard(pick.card.id)}
-              onHideApp={() => void hideApp(pick.card.id, pick.appIndex)}
             />
           </div>
         )

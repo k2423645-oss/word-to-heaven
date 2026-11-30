@@ -36,7 +36,7 @@ export function useTodayPick(category: string, date: string, record = true): Tod
   const recorded = useMemo(() => {
     const h = history?.find((x) => x.date === date && x.category === category && x.reroll === reroll)
     const card = h && CARDS.find((c) => c.id === h.cardId)
-    if (!card || !card.applications[h.appIndex] || !hidden) return null
+    if (!card || !hidden || (card.applications.length > 0 && !card.applications[h.appIndex])) return null
     if (hidden.cards.has(card.id) || hidden.apps.has(`${card.id}#${h.appIndex}`)) return null
     return { card, appIndex: h.appIndex }
   }, [history, hidden, date, category, reroll])

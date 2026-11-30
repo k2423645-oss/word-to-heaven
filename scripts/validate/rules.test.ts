@@ -57,7 +57,9 @@ describe('checkCard', () => {
 
   it('applications 3~5개, metric 누락', () => {
     const two = base({ applications: base().applications.slice(0, 2) })
-    expect(checkCard(two, ctx())).toContain('applications 2개 (3~5개)')
+    expect(checkCard(two, ctx())).toContain('applications 2개 (0개 또는 3~5개)')
+    // 말씀·해석만 있는 카드(적용 0개)는 통과
+    expect(checkCard(base({ applications: [] }), ctx()).filter((e) => e.startsWith('applications'))).toEqual([])
     const noMetric = base()
     delete (noMetric.applications[0] as Partial<Card['applications'][0]>).metric
     expect(checkCard(noMetric, ctx())).toContain('applications[0].metric이 없습니다')

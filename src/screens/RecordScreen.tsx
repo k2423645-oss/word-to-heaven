@@ -1,46 +1,41 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORY } from '../content/content'
 import { db } from '../db/db'
-import { cardById, setPractice, useStats } from '../db/records'
+import { cardById, setRead, useStats } from '../db/records'
 import { useBooks } from '../db/useBooks'
 import { useLive } from '../db/useLive'
-import { dayMark, monthGrid, type DayMark, type PracticeEntry, type PracticeStatus } from '../lib/records'
+import { dayMark, monthGrid, type DayMark, type ReadEntry } from '../lib/records'
 import type { ShownEntry } from '../lib/selectCard'
 import { useToday } from '../lib/useToday'
 import type { Card } from '../types/card'
-import ApplyCard from './today/ApplyCard'
+import ReadCard from './today/ReadCard'
 import WordCard from './today/WordCard'
 
 const W = ['월', '화', '수', '목', '금', '토', '일']
-const RANK: Record<PracticeStatus, number> = { done: 3, partial: 2, none: 1 }
 
 const MARK_CLASS: Record<DayMark, string> = {
-  full: 'border-green bg-green',
-  part: 'border-green bg-[linear-gradient(90deg,var(--green)_50%,var(--surface)_50%)]',
-  read: 'border-primary bg-primary-soft',
+  read: 'border-green bg-green',
+  open: 'border-primary bg-primary-soft',
   none: 'border-line-2 bg-surface',
 }
+const MARK_LABEL: Record<DayMark, string> = { read: '읽었어요', open: '열기만', none: '기록 없음' }
 
 interface DayItem {
   cardId: string
-  appIndex: number
   category: string
-  status: PracticeStatus | null
+  read: boolean
 }
 
-/** 그날 본 카드·적용 목록 (실천 기록이 있는 것 먼저, 같은 카드·적용은 한 번만) */
-function itemsOf(date: string, shown: readonly ShownEntry[], practices: readonly PracticeEntry[]): DayItem[] {
+/** 그날 본 카드 목록 (읽음 체크한 것 먼저, 같은 카드는 한 번만) */
+function itemsOf(date: string, shown: readonly ShownEntry[], reads: readonly ReadEntry[]): DayItem[] {
   const map = new Map<string, DayItem>()
-  const key = (c: string, a: number) => `${c}#${a}`
-  for (const p of practices.filter((x) => x.date === date))
-    map.set(key(p.cardId, p.appIndex), { cardId: p.cardId, appIndex: p.appIndex, category: 'today', status: p.status })
+  for (const r of reads.filter((x) => x.date === date)) map.set(r.cardId, { cardId: r.cardId, category: 'today', read: true })
   for (const s of shown.filter((x) => x.date === date).sort((a, b) => a.reroll - b.reroll)) {
-    const k = key(s.cardId, s.appIndex)
-    const prev = map.get(k)
+    const prev = map.get(s.cardId)
     if (prev) prev.category = prev.category === 'today' ? s.category : prev.category
-    else map.set(k, { cardId: s.cardId, appIndex: s.appIndex, category: s.category, status: null })
+    else map.set(s.cardId, { cardId: s.cardId, category: s.category, read: false })
   }
-  return [...map.values()].sort((a, b) => (b.status ? RANK[b.status] : 0) - (a.status ? RANK[a.status] : 0))
+  return [...map.values()].sort((a, b) => Number(b.read) - Number(a.read))
 }
 
 const md = (date: string) => ({ m: Number(date.slice(5, 7)), d: Number(date.slice(8, 10)) })
@@ -65,11 +60,11 @@ export default function RecordScreen() {
     return `${books?.find((x) => x.b === b)?.name ?? ''} ${c}:${from === to ? from : `${from}-${to}`}`
   }
 
-  // 지난 말씀: 연 날·실천한 날 최신순 30일
+  // 지난 말씀: 연 날·읽은 날 최신순 30일
   const past = useMemo(() => {
     if (!stats || !shown) return []
-    const dates = [...new Set([...stats.opened, ...stats.practices.map((p) => p.date)])].sort().reverse().slice(0, 30)
-    return dates.map((date) => ({ date, main: itemsOf(date, shown, stats.practices)[0] }))
+    const dates = [...new Set([...stats.opened, ...stats.readDays])].sort().reverse().slice(0, 30)
+    return dates.map((date) => ({ date, main: itemsOf(date, shown, stats.reads)[0] }))
   }, [stats, shown])
 
   if (!stats || !shown) return null
@@ -79,7 +74,7 @@ export default function RecordScreen() {
       const t = new Date(Date.UTC(y, m - 1 + n, 1))
       return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1 }
     })
-  const selectedItems = selected ? itemsOf(selected, shown, stats.practices) : []
+  const selectedItems = selected ? itemsOf(selected, shown, stats.reads) : []
 
   return (
     <div>
@@ -103,7 +98,7 @@ export default function RecordScreen() {
         </div>
         <div>
           <b className="mb-1 block text-[26px] leading-tight font-extrabold">{stats.total}</b>
-          <span className="text-[13px] text-ink-2">누적 실천</span>
+          <span className="text-[13px] text-ink-2">읽은 말씀</span>
         </div>
       </div>
 
@@ -131,7 +126,7 @@ export default function RecordScreen() {
               <div key={`b${i}`} />
             ))}
             {grid.days.map((date) => {
-              const mark = dayMark(date, stats.opened, stats.practices)
+              const mark = dayMark(date, stats.opened, stats.readDays)
               const isToday = date === today
               const isSel = date === selected
               return (
@@ -139,7 +134,7 @@ export default function RecordScreen() {
                   key={date}
                   type="button"
                   onClick={() => setSelected(isSel ? null : date)}
-                  aria-label={`${md(date).m}월 ${md(date).d}일 ${{ full: '실천함', part: '조금', read: '읽기만', none: '기록 없음' }[mark]}`}
+                  aria-label={`${md(date).m}월 ${md(date).d}일 ${MARK_LABEL[mark]}`}
                   aria-pressed={isSel}
                   className="flex flex-col items-center gap-1 text-[12px] text-ink-2"
                 >
@@ -156,17 +151,17 @@ export default function RecordScreen() {
             })}
           </div>
           <div className="mt-4 flex justify-center gap-3.5 text-[12px] text-ink-2">
-            {(['full', 'part', 'read'] as const).map((m) => (
+            {(['read', 'open'] as const).map((m) => (
               <span key={m} className="flex items-center gap-[5px]">
                 <i className={`inline-block size-3 rounded-full border ${MARK_CLASS[m]}`} />
-                {{ full: '실천함', part: '조금', read: '읽기만' }[m]}
+                {MARK_LABEL[m]}
               </span>
             ))}
           </div>
         </section>
 
         <div>
-          {/* 날짜를 누르면: 그날 카드와 적용 다시 보기 */}
+          {/* 날짜를 누르면: 그날 말씀 다시 보기 */}
           {selected && (
             <div ref={detailRef} className="scroll-mt-4">
               <div className="mx-1 mb-2.5 flex items-center justify-between">
@@ -182,21 +177,16 @@ export default function RecordScreen() {
               )}
               {selectedItems.map((it) => {
                 const card = cardById(it.cardId)
-                const app = card?.applications[it.appIndex]
-                if (!card || !app)
+                if (!card)
                   return (
-                    <div key={`${it.cardId}#${it.appIndex}`} className="mb-3.5 rounded-card bg-surface p-card text-[16px] text-ink-2 shadow-card">
+                    <div key={it.cardId} className="mb-3.5 rounded-card bg-surface p-card text-[16px] text-ink-2 shadow-card">
                       이 카드는 지금 앱에 없습니다 ({it.cardId}).
                     </div>
                   )
                 return (
-                  <div key={`${it.cardId}#${it.appIndex}`}>
+                  <div key={it.cardId}>
                     <WordCard card={card} chipLabel={CATEGORY.get(it.category)?.label ?? ''} />
-                    <ApplyCard
-                      app={app}
-                      status={it.status}
-                      onStatus={(s) => void setPractice(selected, it.cardId, it.appIndex, s)}
-                    />
+                    <ReadCard read={it.read} label="이날 말씀을 읽었어요" onRead={(r) => void setRead(selected, it.cardId, r)} />
                   </div>
                 )
               })}
@@ -210,8 +200,6 @@ export default function RecordScreen() {
             <ul>
               {past.map(({ date, main }) => {
                 const card = main && cardById(main.cardId)
-                const app = card?.applications[main.appIndex]
-                const mark = main?.status === 'done' ? '✓ ' : main?.status === 'partial' ? '△ ' : ''
                 return (
                   <li key={date}>
                     <button
@@ -228,7 +216,7 @@ export default function RecordScreen() {
                       <div className="min-w-0">
                         <b className="mb-0.5 block text-[15px]">{card ? refText(card) : '—'}</b>
                         <span className="block truncate text-[13px] text-ink-2">
-                          {app ? `${mark}${app.action}` : ''}
+                          {card ? `${main.read ? '✓ ' : ''}${card.summary}` : ''}
                         </span>
                       </div>
                     </button>

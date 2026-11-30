@@ -1,16 +1,20 @@
-// 백업/복원 — SPEC 5.3·8.5: 실천 기록, 보여 준 기록, 숨긴 카드, 설정을 JSON 파일로
+// 백업/복원 — SPEC 5.3·8.5: 읽음 체크, (예전) 실천 기록, 보여 준 기록, 숨긴 카드, 설정을 JSON 파일로
 // 성경 본문은 넣지 않는다 (본문은 '성경 본문 가져오기'로 따로 넣음).
-import type { HiddenEntry, PracticeEntry } from '../lib/records'
+import type { HiddenEntry, PracticeEntry, ReadEntry } from '../lib/records'
 import type { ShownEntry } from '../lib/selectCard'
 import type { AppDB } from './db'
 
 export const BACKUP_APP = 'word-to-heaven'
-export const BACKUP_VERSION = 1
+/** 2: 읽음 체크(reads) 추가. 1로 만든 백업도 읽는다 (reads 없음 = 빈 목록) */
+export const BACKUP_VERSION = 2
 
 export interface BackupFile {
   app: typeof BACKUP_APP
   version: number
   exportedAt: string
+  /** 말씀 읽음 체크 */
+  reads: ReadEntry[]
+  /** 예전 실천 기록 (적용 화면을 뺀 뒤에도 지우지 않고 보관) */
   practice: PracticeEntry[]
   shown: ShownEntry[]
   hidden: HiddenEntry[]
@@ -35,6 +39,7 @@ export async function exportBackup(db: AppDB, store: KeyValueStore, keys: readon
     app: BACKUP_APP,
     version: BACKUP_VERSION,
     exportedAt: new Date().toISOString(),
+    reads: await db.reads.toArray(),
     practice: await db.practice.toArray(),
     shown: await db.shown.toArray(),
     hidden: await db.hidden.toArray(),
@@ -60,8 +65,13 @@ export function parseBackup(text: string): ParsedBackup {
   if (typeof raw.version !== 'number' || raw.version > BACKUP_VERSION)
     return { ok: false, error: '더 새로운 버전의 앱에서 만든 백업입니다. 앱을 업데이트한 뒤 다시 시도하세요.' }
   const { practice, shown, hidden, settings } = raw
-  if (!Array.isArray(practice) || !Array.isArray(shown) || !Array.isArray(hidden) || !isObj(settings))
+  const reads = raw.reads ?? []
+  if (!Array.isArray(reads) || !Array.isArray(practice) || !Array.isArray(shown) || !Array.isArray(hidden) || !isObj(settings))
     return { ok: false, error: '백업 파일에 필요한 항목이 없습니다.' }
+
+  for (const r of reads)
+    if (!isObj(r) || !isDate(r.date) || typeof r.cardId !== 'string')
+      return { ok: false, error: '읽음 기록 형식이 올바르지 않습니다.' }
 
   for (const p of practice)
     if (!isObj(p) || !isDate(p.date) || typeof p.cardId !== 'string' || !isIdx(p.appIndex) || !['none', 'partial', 'done'].includes(p.status as string))
@@ -74,16 +84,17 @@ export function parseBackup(text: string): ParsedBackup {
       return { ok: false, error: '숨긴 카드 형식이 올바르지 않습니다.' }
   for (const v of Object.values(settings)) if (typeof v !== 'string') return { ok: false, error: '설정 형식이 올바르지 않습니다.' }
 
-  return { ok: true, data: raw as unknown as BackupFile }
+  return { ok: true, data: { ...(raw as unknown as BackupFile), reads: reads as ReadEntry[] } }
 }
 
 /**
- * 백업으로 지금 기록을 덮어쓴다 (실천·보여 준 기록·숨긴 카드는 전부 교체).
+ * 백업으로 지금 기록을 덮어쓴다 (읽음·실천·보여 준 기록·숨긴 카드는 전부 교체).
  * 설정은 백업에 있는 키만 덮어쓰고, keys 중 백업에 없는 키는 지운다.
  */
 export async function restoreBackup(db: AppDB, data: BackupFile, store: KeyValueStore, keys: readonly string[]) {
-  await db.transaction('rw', db.practice, db.shown, db.hidden, async () => {
-    await Promise.all([db.practice.clear(), db.shown.clear(), db.hidden.clear()])
+  await db.transaction('rw', [db.reads, db.practice, db.shown, db.hidden], async () => {
+    await Promise.all([db.reads.clear(), db.practice.clear(), db.shown.clear(), db.hidden.clear()])
+    await db.reads.bulkPut(data.reads)
     await db.practice.bulkPut(data.practice)
     await db.shown.bulkPut(data.shown)
     await db.hidden.bulkPut(data.hidden)

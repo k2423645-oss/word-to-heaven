@@ -12,8 +12,15 @@ export interface PracticeEntry {
   updatedAt: number
 }
 
-/** 달력 칸 상태: 했어요 / 조금 / 읽기만 / 없음 */
-export type DayMark = 'full' | 'part' | 'read' | 'none'
+/** 말씀 읽음 체크 한 줄 (날짜·카드 기준) */
+export interface ReadEntry {
+  date: string
+  cardId: string
+  readAt: number
+}
+
+/** 달력 칸 상태: 읽었어요 / 열기만 / 없음 */
+export type DayMark = 'read' | 'open' | 'none'
 
 /** YYYY-MM-DD에 n일 더하기 (달력 날짜 기준, 시간대 영향 없음) */
 export function addDays(date: string, n: number): string {
@@ -47,16 +54,10 @@ export function maxStreak(opened: ReadonlySet<string>): number {
   return best
 }
 
-/** 누적 실천: [했어요]·[조금 했어요] 기록 수 */
-export const totalPractice = (practices: readonly PracticeEntry[]) =>
-  practices.filter((p) => p.status === 'done' || p.status === 'partial').length
-
-/** 그날 달력 표시: 했어요 > 조금 > 읽기만(연 날 또는 '못 했어요') > 없음 */
-export function dayMark(date: string, opened: ReadonlySet<string>, practices: readonly PracticeEntry[]): DayMark {
-  const mine = practices.filter((p) => p.date === date)
-  if (mine.some((p) => p.status === 'done')) return 'full'
-  if (mine.some((p) => p.status === 'partial')) return 'part'
-  if (opened.has(date) || mine.length) return 'read'
+/** 그날 달력 표시: 읽었어요 체크 > 말씀을 열기만 함 > 없음 */
+export function dayMark(date: string, opened: ReadonlySet<string>, readDays: ReadonlySet<string>): DayMark {
+  if (readDays.has(date)) return 'read'
+  if (opened.has(date)) return 'open'
   return 'none'
 }
 

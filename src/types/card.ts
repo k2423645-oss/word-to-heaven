@@ -39,7 +39,7 @@ export interface Card {
   categories: string[]
   /** 본문 사실 요약, 80자 이내 */
   summary: string
-  /** 3~5개 */
+  /** 0개(말씀·해석만) 또는 3~5개. 적용 화면은 2026-12-01부터 잠시 빼 둠 */
   applications: Application[]
   /** true인 카드만 앱에 노출 */
   reviewed: boolean

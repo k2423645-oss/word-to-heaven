@@ -1,28 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
-import type { PracticeStatus } from '../../lib/records'
-import type { Application } from '../../types/card'
-
-const STATUS: { id: PracticeStatus; label: string }[] = [
-  { id: 'none', label: '못 했어요' },
-  { id: 'partial', label: '조금 했어요' },
-  { id: 'done', label: '했어요' },
-]
 
 interface Props {
-  app: Application
-  /** 저장된 실천 상태 (null = 기록 없음) */
-  status: PracticeStatus | null
-  onStatus: (s: PracticeStatus | null) => void
+  /** 읽음 체크 여부 (로딩 중 undefined) */
+  read: boolean | undefined
+  onRead: (read: boolean) => void
+  /** 체크 문구 (기본: 오늘) */
+  label?: string
   /** 남은 [다른 말씀] 횟수. null이면 제한 없음 */
   left?: number | null
   onContext?: () => void
   onNext?: () => void
   onHideCard?: () => void
-  onHideApp?: () => void
 }
 
-/** ⋯ 메뉴: 이 카드 숨기기 / 이 적용만 숨기기 (SPEC 8.5) */
-function MoreMenu({ onHideCard, onHideApp }: { onHideCard: () => void; onHideApp: () => void }) {
+/** ⋯ 메뉴: 이 카드 숨기기 (SPEC 8.5) */
+function MoreMenu({ onHideCard }: { onHideCard: () => void }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -61,31 +53,30 @@ function MoreMenu({ onHideCard, onHideApp }: { onHideCard: () => void; onHideApp
           <button role="menuitem" type="button" className={item} onClick={() => (setOpen(false), onHideCard())}>
             이 카드 숨기기
           </button>
-          <div className="h-px bg-line" />
-          <button role="menuitem" type="button" className={item} onClick={() => (setOpen(false), onHideApp())}>
-            이 적용만 숨기기
-          </button>
         </div>
       )}
     </div>
   )
 }
 
-/** 오늘의 적용 카드 (DESIGN.md 4장 ①-6). 실천 상태는 IndexedDB에 저장 */
-export default function ApplyCard({ app, status, onStatus, left, onContext, onNext, onHideCard, onHideApp }: Props) {
-  const done = status === 'done'
+/**
+ * 읽음 체크 카드 — 말씀을 읽었는지 체크하고, 앞뒤 문맥 보기·다른 말씀으로 이어진다.
+ * (오늘의 적용 카드는 2026-12-01 사용자 결정으로 잠시 빼 둠. 카드 JSON의 applications는 그대로 둔다)
+ */
+export default function ReadCard({ read, onRead, label = '오늘 말씀을 읽었어요', left, onContext, onNext, onHideCard }: Props) {
+  const done = read === true
 
   return (
     <section className="relative mb-3.5 rounded-card bg-surface p-card shadow-card">
-      {onHideCard && onHideApp && <MoreMenu onHideCard={onHideCard} onHideApp={onHideApp} />}
-      <div className="mb-2 text-label font-bold tracking-[0.2px] text-ink-2">오늘의 적용</div>
-      <p className="mb-3.5 text-lead font-medium">{app.lead}</p>
+      {onHideCard && <MoreMenu onHideCard={onHideCard} />}
+      <div className="mb-3 text-label font-bold tracking-[0.2px] text-ink-2">읽기 체크</div>
 
       <button
         type="button"
         role="checkbox"
         aria-checked={done}
-        onClick={() => onStatus(done ? null : 'done')}
+        disabled={read === undefined}
+        onClick={() => onRead(!done)}
         className="flex w-full items-center gap-3.5 rounded-btn bg-green-soft p-4 text-left"
       >
         <span
@@ -99,28 +90,8 @@ export default function ApplyCard({ app, status, onStatus, left, onContext, onNe
             <path d="M5 12l5 5L19 7" />
           </svg>
         </span>
-        <span className={['text-read leading-[1.45] font-bold', done ? 'text-green' : 'text-ink'].join(' ')}>
-          {app.action}
-        </span>
+        <span className={['text-read leading-[1.45] font-bold', done ? 'text-green' : 'text-ink'].join(' ')}>{label}</span>
       </button>
-
-      <div className="mt-2.5 flex gap-2" role="radiogroup" aria-label="오늘 실천">
-        {STATUS.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            role="radio"
-            aria-checked={status === s.id}
-            onClick={() => onStatus(status === s.id ? null : s.id)}
-            className={[
-              'min-h-touch flex-1 rounded-[10px] text-[13px] font-semibold',
-              status === s.id ? 'bg-green text-white' : 'bg-surface-2 text-ink-2',
-            ].join(' ')}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
 
       {onContext && onNext && (
         <div className="mt-3.5 grid grid-cols-2 gap-2.5">

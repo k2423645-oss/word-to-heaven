@@ -84,7 +84,11 @@ export function poolFor(cards: readonly Card[], category: string, hidden?: Hidde
   return cards
     .filter((c) => c.reviewed === true)
     .filter((c) => category === TODAY || inCategory(c, category))
-    .filter((c) => !hidden || (!hidden.cards.has(c.id) && eligibleApps(c, category, hidden.apps).length > 0))
+    .filter(
+      (c) =>
+        !hidden ||
+        (!hidden.cards.has(c.id) && (c.applications.length === 0 || eligibleApps(c, category, hidden.apps).length > 0)),
+    )
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
 }
 
@@ -149,6 +153,7 @@ function pickApplication(
   hiddenApps?: ReadonlySet<string>,
 ): number {
   const eligible = eligibleApps(card, category, hiddenApps)
+  if (!eligible.length) return 0 // 적용이 없는 카드 (말씀·해석만)
   const lastGot = new Map<number, string>()
   for (const h of before) if (h.cardId === card.id) lastGot.set(h.appIndex, h.date)
 

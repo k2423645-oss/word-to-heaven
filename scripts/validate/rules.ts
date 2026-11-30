@@ -122,7 +122,8 @@ export function checkCard(raw: unknown, ctx: RuleContext, fileId?: string): stri
     errs.push('applications가 없습니다')
   } else {
     const n = card.applications.length
-    if (n < MIN_APPS || n > MAX_APPS) errs.push(`applications ${n}개 (${MIN_APPS}~${MAX_APPS}개)`)
+    // 0개 = 말씀·해석만 있는 카드 (적용 화면은 2026-12-01부터 잠시 뺌). 적용을 쓰면 3~5개
+    if (n !== 0 && (n < MIN_APPS || n > MAX_APPS)) errs.push(`applications ${n}개 (0개 또는 ${MIN_APPS}~${MAX_APPS}개)`)
     card.applications.forEach((app, i) => errs.push(...checkApplication(app, i, card, ctx)))
   }
 
