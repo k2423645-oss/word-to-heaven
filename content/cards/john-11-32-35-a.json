@@ -1,0 +1,18 @@
+{
+  "id": "john-11-32-35-a",
+  "ref": {
+    "b": 43,
+    "c": 11,
+    "from": 32,
+    "to": 35
+  },
+  "categories": [
+    "today",
+    "sad"
+  ],
+  "summary": "마리아가 오라버니가 죽었다며 예수님 발 앞에서 울자, 예수님은 함께 온 유대인들도 우는 것을 보시고 비통히 여기며 눈물을 흘리셨습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

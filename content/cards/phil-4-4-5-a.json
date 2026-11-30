@@ -1,0 +1,18 @@
+{
+  "id": "phil-4-4-5-a",
+  "ref": {
+    "b": 50,
+    "c": 4,
+    "from": 4,
+    "to": 5
+  },
+  "categories": [
+    "today",
+    "joy"
+  ],
+  "summary": "바울은 빌립보 교회에 주 안에서 항상 기뻐하라고 두 번 말하고, 관용을 모든 사람에게 알게 하라고 했습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "exod-20-12-a",
+  "ref": {
+    "b": 2,
+    "c": 20,
+    "from": 12,
+    "to": 12
+  },
+  "categories": [
+    "today",
+    "family"
+  ],
+  "summary": "하나님은 부모를 공경하라고 명령하시며, 그리하면 주신 땅에서 생명이 길 것이라고 하셨습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

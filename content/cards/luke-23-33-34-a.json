@@ -1,0 +1,18 @@
+{
+  "id": "luke-23-33-34-a",
+  "ref": {
+    "b": 42,
+    "c": 23,
+    "from": 33,
+    "to": 34
+  },
+  "categories": [
+    "today",
+    "forgive"
+  ],
+  "summary": "사람들이 예수님을 십자가에 못 박았을 때, 예수님은 그들이 하는 일을 알지 못하니 용서해 달라고 아버지께 기도하셨습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

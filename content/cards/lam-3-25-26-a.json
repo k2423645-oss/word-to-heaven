@@ -1,0 +1,18 @@
+{
+  "id": "lam-3-25-26-a",
+  "ref": {
+    "b": 25,
+    "c": 3,
+    "from": 25,
+    "to": 26
+  },
+  "categories": [
+    "today",
+    "waiting"
+  ],
+  "summary": "예레미야애가는 기다리고 구하는 자에게 여호와가 선하시며, 여호와의 구원을 잠잠히 기다리는 것이 좋다고 말합니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

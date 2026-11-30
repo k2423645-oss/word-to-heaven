@@ -1,0 +1,18 @@
+{
+  "id": "luke-14-8-11-a",
+  "ref": {
+    "b": 42,
+    "c": 14,
+    "from": 8,
+    "to": 11
+  },
+  "categories": [
+    "today",
+    "pride"
+  ],
+  "summary": "예수님은 잔치에 청함을 받으면 높은 자리 대신 끝자리에 앉으라고 하셨습니다. 자기를 높이는 자는 낮아진다고 하셨습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

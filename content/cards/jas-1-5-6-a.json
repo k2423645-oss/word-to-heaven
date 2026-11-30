@@ -1,0 +1,18 @@
+{
+  "id": "jas-1-5-6-a",
+  "ref": {
+    "b": 59,
+    "c": 1,
+    "from": 5,
+    "to": 6
+  },
+  "categories": [
+    "today",
+    "decision"
+  ],
+  "summary": "야고보는 지혜가 부족하면 꾸짖지 않고 후히 주시는 하나님께 구하되, 의심하지 말고 믿음으로 구하라고 썼습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "2tim-2-22-a",
+  "ref": {
+    "b": 55,
+    "c": 2,
+    "from": 22,
+    "to": 22
+  },
+  "categories": [
+    "today",
+    "temptation"
+  ],
+  "summary": "바울은 디모데에게 청년의 정욕을 피하고, 주를 깨끗한 마음으로 부르는 자들과 함께 의와 믿음과 사랑과 화평을 따르라고 했습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

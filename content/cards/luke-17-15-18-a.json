@@ -1,0 +1,18 @@
+{
+  "id": "luke-17-15-18-a",
+  "ref": {
+    "b": 42,
+    "c": 17,
+    "from": 15,
+    "to": 18
+  },
+  "categories": [
+    "today",
+    "thanks"
+  ],
+  "summary": "깨끗함을 받은 열 사람 중 사마리아 사람 한 명만 돌아와 예수의 발 아래 엎드려 감사하자, 예수님은 그 아홉은 어디 있느냐고 물으셨습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

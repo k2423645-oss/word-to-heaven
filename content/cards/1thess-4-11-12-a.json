@@ -1,0 +1,18 @@
+{
+  "id": "1thess-4-11-12-a",
+  "ref": {
+    "b": 52,
+    "c": 4,
+    "from": 11,
+    "to": 12
+  },
+  "categories": [
+    "today",
+    "work"
+  ],
+  "summary": "바울은 조용히 자기 일을 하고 손으로 일하기를 힘쓰라고 썼습니다. 외인에게 단정히 행하고 궁핍함이 없게 하려는 것입니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

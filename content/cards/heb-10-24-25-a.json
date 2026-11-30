@@ -1,0 +1,17 @@
+{
+  "id": "heb-10-24-25-a",
+  "ref": {
+    "b": 58,
+    "c": 10,
+    "from": 24,
+    "to": 25
+  },
+  "categories": [
+    "today"
+  ],
+  "summary": "히브리서 기자는 서로 돌아보아 사랑과 선행을 격려하고, 모이기를 그만두지 말고 서로 권하자고 썼습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

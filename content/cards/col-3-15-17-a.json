@@ -1,0 +1,18 @@
+{
+  "id": "col-3-15-17-a",
+  "ref": {
+    "b": 51,
+    "c": 3,
+    "from": 15,
+    "to": 17
+  },
+  "categories": [
+    "today",
+    "thanks"
+  ],
+  "summary": "바울은 골로새 교회에 감사하는 사람이 되고, 말이나 일이나 무엇을 하든지 주 예수의 이름으로 하며 감사하라고 썼습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "eccl-4-9-10-a",
+  "ref": {
+    "b": 21,
+    "c": 4,
+    "from": 9,
+    "to": 10
+  },
+  "categories": [
+    "today",
+    "lonely"
+  ],
+  "summary": "전도자는 두 사람이 한 사람보다 나으니, 넘어지면 하나가 동무를 붙들어 일으킨다고 말합니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

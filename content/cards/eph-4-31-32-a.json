@@ -1,0 +1,18 @@
+{
+  "id": "eph-4-31-32-a",
+  "ref": {
+    "b": 49,
+    "c": 4,
+    "from": 31,
+    "to": 32
+  },
+  "categories": [
+    "today",
+    "forgive"
+  ],
+  "summary": "바울은 악독과 분냄과 비방을 버리고, 하나님이 그리스도 안에서 용서하신 것같이 서로 친절하고 불쌍히 여기며 용서하라고 했습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

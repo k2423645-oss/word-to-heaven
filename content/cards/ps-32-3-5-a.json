@@ -1,0 +1,18 @@
+{
+  "id": "ps-32-3-5-a",
+  "ref": {
+    "b": 19,
+    "c": 32,
+    "from": 3,
+    "to": 5
+  },
+  "categories": [
+    "today",
+    "guilt"
+  ],
+  "summary": "시편 기자는 입을 열지 않을 때 종일 신음했지만, 죄를 숨기지 않고 여호와께 아뢰었더니 주께서 사하셨다고 고백했습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

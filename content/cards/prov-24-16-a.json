@@ -1,0 +1,18 @@
+{
+  "id": "prov-24-16-a",
+  "ref": {
+    "b": 20,
+    "c": 24,
+    "from": 16,
+    "to": 16
+  },
+  "categories": [
+    "today",
+    "failure"
+  ],
+  "summary": "잠언은 의인은 일곱 번 넘어져도 다시 일어나지만, 악인은 재앙으로 엎드러진다고 말합니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

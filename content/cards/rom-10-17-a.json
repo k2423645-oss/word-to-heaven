@@ -1,0 +1,17 @@
+{
+  "id": "rom-10-17-a",
+  "ref": {
+    "b": 45,
+    "c": 10,
+    "from": 17,
+    "to": 17
+  },
+  "categories": [
+    "today"
+  ],
+  "summary": "바울은 믿음은 들음에서 나고, 들음은 그리스도의 말씀으로 말미암는다고 썼습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

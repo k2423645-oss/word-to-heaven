@@ -1,0 +1,18 @@
+{
+  "id": "prov-3-5-6-a",
+  "ref": {
+    "b": 20,
+    "c": 3,
+    "from": 5,
+    "to": 6
+  },
+  "categories": [
+    "today",
+    "decision"
+  ],
+  "summary": "잠언은 마음을 다해 여호와를 신뢰하고 자기 명철을 의지하지 말며, 범사에 그를 인정하면 길을 지도하신다고 말합니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

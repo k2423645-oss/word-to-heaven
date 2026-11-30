@@ -1,0 +1,18 @@
+{
+  "id": "ps-118-23-24-a",
+  "ref": {
+    "b": 19,
+    "c": 118,
+    "from": 23,
+    "to": 24
+  },
+  "categories": [
+    "today",
+    "joy"
+  ],
+  "summary": "시편 기자는 여호와께서 행하신 일이 우리 눈에 기이하다고 하고, 이 날에 우리가 즐거워하고 기뻐하자고 노래했습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

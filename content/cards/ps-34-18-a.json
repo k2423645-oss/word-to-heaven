@@ -1,0 +1,18 @@
+{
+  "id": "ps-34-18-a",
+  "ref": {
+    "b": 19,
+    "c": 34,
+    "from": 18,
+    "to": 18
+  },
+  "categories": [
+    "today",
+    "sad"
+  ],
+  "summary": "시편 기자는 여호와께서 마음이 상한 사람을 가까이하시고, 충심으로 통회하는 사람을 구원하신다고 말합니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

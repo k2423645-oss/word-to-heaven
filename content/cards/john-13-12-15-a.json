@@ -1,0 +1,18 @@
+{
+  "id": "john-13-12-15-a",
+  "ref": {
+    "b": 43,
+    "c": 13,
+    "from": 12,
+    "to": 15
+  },
+  "categories": [
+    "today",
+    "pride"
+  ],
+  "summary": "예수님은 제자들의 발을 씻기신 뒤, 주와 선생인 내가 발을 씻었으니 너희도 서로 발을 씻어 주라고 하셨습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

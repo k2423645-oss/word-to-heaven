@@ -1,0 +1,18 @@
+{
+  "id": "1cor-10-13-a",
+  "ref": {
+    "b": 46,
+    "c": 10,
+    "from": 13,
+    "to": 13
+  },
+  "categories": [
+    "today",
+    "temptation"
+  ],
+  "summary": "바울은 사람이 감당할 시험 밖에는 당한 것이 없고, 하나님은 미쁘셔서 시험당할 때 피할 길을 내신다고 했습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

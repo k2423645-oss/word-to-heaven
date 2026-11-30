@@ -1,0 +1,18 @@
+{
+  "id": "prov-14-30-a",
+  "ref": {
+    "b": 20,
+    "c": 14,
+    "from": 30,
+    "to": 30
+  },
+  "categories": [
+    "today",
+    "envy"
+  ],
+  "summary": "잠언은 평온한 마음은 몸의 생명이 되고, 시기는 뼈를 썩게 한다고 말합니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

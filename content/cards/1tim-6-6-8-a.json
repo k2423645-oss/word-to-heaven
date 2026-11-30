@@ -1,0 +1,18 @@
+{
+  "id": "1tim-6-6-8-a",
+  "ref": {
+    "b": 54,
+    "c": 6,
+    "from": 6,
+    "to": 8
+  },
+  "categories": [
+    "today",
+    "money"
+  ],
+  "summary": "바울은 자족하는 마음이 있으면 경건이 큰 이익이라고 썼습니다. 먹을 것과 입을 것이 있으면 족한 줄로 알라고 했습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "prov-20-22-a",
+  "ref": {
+    "b": 20,
+    "c": 20,
+    "from": 22,
+    "to": 22
+  },
+  "categories": [
+    "today",
+    "hurt"
+  ],
+  "summary": "잠언은 악을 갚겠다고 말하지 말고 여호와를 기다리라고 합니다. 그가 구원하실 것이라고 말합니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

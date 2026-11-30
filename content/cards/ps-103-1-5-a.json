@@ -1,0 +1,18 @@
+{
+  "id": "ps-103-1-5-a",
+  "ref": {
+    "b": 19,
+    "c": 103,
+    "from": 1,
+    "to": 5
+  },
+  "categories": [
+    "today",
+    "thanks"
+  ],
+  "summary": "다윗은 자기 영혼에게 여호와를 송축하고, 죄를 사하고 병을 고치시는 그의 모든 은택을 잊지 말라고 노래했습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}

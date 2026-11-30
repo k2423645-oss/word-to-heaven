@@ -1,0 +1,18 @@
+{
+  "id": "isa-41-8-10-a",
+  "ref": {
+    "b": 23,
+    "c": 41,
+    "from": 8,
+    "to": 10
+  },
+  "categories": [
+    "today",
+    "fear"
+  ],
+  "summary": "하나님은 이스라엘에게 내가 너와 함께하니 두려워하지 말라, 너를 도와주고 오른손으로 붙들겠다고 하셨습니다.",
+  "applications": [],
+  "reviewed": true,
+  "reviewer": "auto",
+  "notes": "2026-12-01 말씀·해석 분리 검토 통과 (content/review-log/batch-57.md). 초안 적용은 review-log/apps-archive-2026-12-01.json에 보관"
+}
