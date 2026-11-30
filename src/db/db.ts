@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie'
 import type { BibleMeta, BibleVersion, StoredBook, StoredVerse } from '../types/bible'
 import type { ShownEntry } from '../lib/selectCard'
+import type { HiddenEntry, PracticeEntry } from '../lib/records'
 
 export class AppDB extends Dexie {
   verses!: Table<StoredVerse, [string, number, number, number]>
@@ -8,6 +9,10 @@ export class AppDB extends Dexie {
   bibleMeta!: Table<BibleMeta, string>
   /** 오늘 화면에 보여 준 카드 기록 (선택 로직용). 실천 체크 저장은 STEP 6 */
   shown!: Table<ShownEntry, [string, string, number]>
+  /** 실천 기록 (날짜·카드·적용 기준) — SPEC 4.3·5.3 */
+  practice!: Table<PracticeEntry, [string, string, number]>
+  /** 숨긴 카드·적용 — SPEC 8.5 */
+  hidden!: Table<HiddenEntry, string>
 
   constructor(name = 'word-to-heaven') {
     super(name)
@@ -19,6 +24,10 @@ export class AppDB extends Dexie {
     })
     this.version(2).stores({
       shown: '[date+category+reroll], date, cardId',
+    })
+    this.version(3).stores({
+      practice: '[date+cardId+appIndex], date',
+      hidden: 'key, cardId',
     })
   }
 }

@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import BibleMissingNotice from '../components/BibleMissingNotice'
 import { CATEGORIES, CATEGORY, hasCards } from '../content/content'
+import { hideApp, hideCard, setPractice, usePractice, useStats } from '../db/records'
 import { useBibleStatus } from '../db/useBibleStatus'
 import { useTodayPick } from '../db/useTodayPick'
 import { getRecentMoods, pushRecentMood } from '../lib/readingPrefs'
 import { TODAY } from '../lib/selectCard'
+import { useToday } from '../lib/useToday'
 import { goBack, navigate } from '../lib/useRoute'
 import type { BibleVersion } from '../types/bible'
 import ApplyCard from './today/ApplyCard'
@@ -20,12 +22,11 @@ interface Props {
   sheetOpen: boolean
 }
 
-// STEP 6에서 기록과 연결
-const STREAK_PLACEHOLDER = 0
-
-/** 오늘 — SPEC 3.1·3.2, DESIGN.md 4장 ①② */
+/** 오늘 — SPEC 3.1·3.2·4.3, DESIGN.md 4장 ①② */
 export default function TodayScreen({ cat, sheetOpen }: Props) {
   const status = useBibleStatus()
+  const today = useToday()
+  const stats = useStats(today)
   const category = cat && CATEGORY.has(cat) && hasCards(cat) ? cat : TODAY
   const [recent, setRecent] = useState(getRecentMoods)
 
@@ -41,17 +42,20 @@ export default function TodayScreen({ cat, sheetOpen }: Props) {
     return [TODAY, ...moods]
   }, [recent])
 
-  const today = useTodayPick(category)
+  const todayPick = useTodayPick(category, today)
+  const pick = todayPick?.pick
+  const practice = usePractice(today, pick?.card.id, pick?.appIndex)
+
   const select = (id: string) => navigate({ name: 'today', ...(id === TODAY ? {} : { cat: id }) }, { replace: true })
   const closeSheet = useCallback(() => goBack({ name: 'today', cat }), [cat])
 
   const missing = (['krv', 'easy'] as BibleVersion[]).filter((v) => status && !status[v])
   const meta = CATEGORY.get(category)!
-  const pick = today?.pick
+  const streak = stats?.streak ?? 0
 
   return (
     <div>
-      <TopBar streak={STREAK_PLACEHOLDER} />
+      <TopBar streak={streak} />
       <CategoryTiles
         ids={tileIds}
         active={category}
@@ -61,25 +65,32 @@ export default function TodayScreen({ cat, sheetOpen }: Props) {
       />
 
       <h1 className="mx-1 mt-1.5 mb-[18px] text-title font-extrabold">{meta.headline}</h1>
-      <WeekBar streak={STREAK_PLACEHOLDER} />
+      <WeekBar today={today} opened={stats?.opened} streak={streak} />
 
       {status !== null && missing.length === 2 ? (
         <BibleMissingNotice missing={missing} onGoImport={() => navigate({ name: 'me' })} />
-      ) : today && !pick ? (
-        <div className="rounded-card bg-surface p-card text-ink-2 shadow-card">아직 이 카테고리에 준비된 말씀이 없습니다.</div>
+      ) : todayPick && !pick ? (
+        <div className="rounded-card bg-surface p-card text-ink-2 shadow-card">
+          이 카테고리에 보여 드릴 말씀이 없습니다. 숨긴 카드는 [나] 탭에서 되돌릴 수 있어요.
+        </div>
       ) : (
-        pick && (
+        pick &&
+        todayPick && (
           // md 이상: 말씀 | 적용 2단
           <div className="md:grid md:grid-cols-2 md:items-start md:gap-3.5">
             <WordCard card={pick.card} chipLabel={meta.label} />
             <ApplyCard
               app={pick.card.applications[pick.appIndex]}
-              left={today.left}
-              onNext={today.next}
+              status={practice ?? null}
+              onStatus={(s) => void setPractice(today, pick.card.id, pick.appIndex, s)}
+              left={todayPick.left}
+              onNext={todayPick.next}
               onContext={() => {
                 const { b, c, from, to } = pick.card.ref
                 navigate({ name: 'bible', b, c, hl: { from, to }, from: 'today' })
               }}
+              onHideCard={() => void hideCard(pick.card.id)}
+              onHideApp={() => void hideApp(pick.card.id, pick.appIndex)}
             />
           </div>
         )

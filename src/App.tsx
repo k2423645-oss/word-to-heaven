@@ -4,6 +4,7 @@ import { getLastChapter } from './lib/readingPrefs'
 import type { Route } from './lib/router'
 import { navigate, useRoute } from './lib/useRoute'
 import BibleScreen from './screens/bible/BibleScreen'
+import RecordScreen from './screens/RecordScreen'
 import SettingsScreen from './screens/SettingsScreen'
 import TodayScreen from './screens/TodayScreen'
 
@@ -34,8 +35,8 @@ export default function App() {
           <TodayScreen cat={route.cat} sheetOpen={route.name === 'heart'} />
         )}
         {route.name === 'bible' && <BibleScreen route={route} onGoImport={goImport} />}
+        {route.name === 'record' && <RecordScreen />}
         {route.name === 'me' && <SettingsScreen />}
-        {/* 기록 화면은 STEP 6 */}
       </main>
       <BottomNav active={route.name} onSelect={onSelect} />
     </div>

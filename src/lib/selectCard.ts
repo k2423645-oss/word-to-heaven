@@ -3,6 +3,7 @@
 // 오늘 기록은 '오늘 이전에 다른 말씀으로 넘긴 것'만 반영하므로, 오늘 본 카드를 기록해도 오늘 결과는 바뀌지 않는다.
 
 import type { Card } from '../types/card'
+import type { HiddenSets } from './records'
 
 export const TODAY = 'today'
 export const RECENT_DAYS = 60
@@ -27,6 +28,8 @@ export interface PickInput {
   salt: string
   history: readonly ShownEntry[]
   reroll?: number
+  /** 사용자가 숨긴 카드·적용 — 다시 뽑지 않는다 (SPEC 8.5) */
+  hidden?: HiddenSets
 }
 
 export interface Pick {
@@ -73,17 +76,21 @@ export function localDate(d = new Date()): string {
 export const inCategory = (card: Card, category: string) =>
   card.categories.includes(category) || card.applications.some((a) => a.categories?.includes(category))
 
-/** reviewed: true 카드만. 오늘의 배움은 통과 카드 전체 (PROMPTS '권장 진행 순서') */
-export function poolFor(cards: readonly Card[], category: string): Card[] {
+/**
+ * reviewed: true 카드만. 오늘의 배움은 통과 카드 전체 (PROMPTS '권장 진행 순서').
+ * 숨긴 카드와, 이 카테고리에서 보여 줄 적용이 모두 숨겨진 카드는 뺀다.
+ */
+export function poolFor(cards: readonly Card[], category: string, hidden?: HiddenSets): Card[] {
   return cards
     .filter((c) => c.reviewed === true)
     .filter((c) => category === TODAY || inCategory(c, category))
+    .filter((c) => !hidden || (!hidden.cards.has(c.id) && eligibleApps(c, category, hidden.apps).length > 0))
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
 }
 
-/** 이 카테고리에서 보여 줄 수 있는 적용 번호: 전용 적용 우선, 없으면 공용 적용 */
-export function eligibleApps(card: Card, category: string): number[] {
-  const idx = card.applications.map((_, i) => i)
+/** 이 카테고리에서 보여 줄 수 있는 적용 번호: 전용 적용 우선, 없으면 공용 적용. 숨긴 적용은 없는 것으로 본다 */
+export function eligibleApps(card: Card, category: string, hiddenApps?: ReadonlySet<string>): number[] {
+  const idx = card.applications.map((_, i) => i).filter((i) => !hiddenApps?.has(`${card.id}#${i}`))
   const dedicated = idx.filter((i) => card.applications[i].categories?.includes(category))
   if (dedicated.length) return dedicated
   const shared = idx.filter((i) => !card.applications[i].categories?.length)
@@ -93,9 +100,9 @@ export function eligibleApps(card: Card, category: string): number[] {
 // ───────── 선택 ─────────
 
 export function pickCard(input: PickInput): Pick | null {
-  const { cards, category, date, salt, history } = input
+  const { cards, category, date, salt, history, hidden } = input
   const reroll = input.reroll ?? 0
-  const pool = poolFor(cards, category)
+  const pool = poolFor(cards, category, hidden)
   if (!pool.length) return null
   const poolIds = new Set(pool.map((c) => c.id))
 
@@ -130,12 +137,18 @@ export function pickCard(input: PickInput): Pick | null {
 
   const r = rng(hash32(`${salt}|${date}|${category}|${reroll}`))
   const card = candidates[Math.floor(r() * candidates.length)]
-  return { card, appIndex: pickApplication(card, category, before, r) }
+  return { card, appIndex: pickApplication(card, category, before, r, hidden?.apps) }
 }
 
 /** 아직 안 받은 적용 우선, 전부 받았으면 가장 오래전에 받은 적용 */
-function pickApplication(card: Card, category: string, before: readonly ShownEntry[], r: () => number): number {
-  const eligible = eligibleApps(card, category)
+function pickApplication(
+  card: Card,
+  category: string,
+  before: readonly ShownEntry[],
+  r: () => number,
+  hiddenApps?: ReadonlySet<string>,
+): number {
+  const eligible = eligibleApps(card, category, hiddenApps)
   const lastGot = new Map<number, string>()
   for (const h of before) if (h.cardId === card.id) lastGot.set(h.appIndex, h.date)
 

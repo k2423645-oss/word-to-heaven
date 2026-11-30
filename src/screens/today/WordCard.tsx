@@ -96,7 +96,7 @@ export default function WordCard({ card, chipLabel }: { card: Card; chipLabel: s
 
       <div className="my-4 h-px bg-line" />
       <div className="mb-2 text-label font-bold tracking-[0.2px] text-ink-2">해석</div>
-      <div className="rounded-box bg-bg px-4 py-3.5 text-[15px] leading-[1.65] text-ink-soft">{card.summary}</div>
+      <div className="rounded-box bg-bg px-4 py-3.5 text-[16px] leading-[1.65] text-ink-soft">{card.summary}</div>
     </section>
   )
 }

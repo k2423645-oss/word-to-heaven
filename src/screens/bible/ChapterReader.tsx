@@ -43,7 +43,7 @@ function VerseText({ verses, showNum, className }: { verses: BibleVerse[]; showN
 }
 
 function Missing({ name }: { name: string }) {
-  return <span className="text-[15px] leading-[1.7] text-ink-3">({name}에는 이 절 번호가 없습니다)</span>
+  return <span className="text-[16px] leading-[1.7] text-ink-3">({name}에는 이 절 번호가 없습니다)</span>
 }
 
 /** 성경 읽기 — DESIGN.md 4장 ③, mockup.html 세 번째 화면 */

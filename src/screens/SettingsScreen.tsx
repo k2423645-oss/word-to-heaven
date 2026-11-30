@@ -3,6 +3,7 @@ import { db } from '../db/db'
 import { importBibleText, requestPersistentStorage } from '../db/importBible'
 import { notifyBibleChanged, useBibleStatus } from '../db/useBibleStatus'
 import { VERSION_LABEL, type BibleMeta, type BibleVersion } from '../types/bible'
+import HiddenCards from './settings/HiddenCards'
 
 type Line = { kind: 'ok' | 'skip' | 'error'; text: string }
 
@@ -10,7 +11,7 @@ const VERSIONS: BibleVersion[] = ['krv', 'easy']
 const fmt = (n: number) => n.toLocaleString('ko-KR')
 const countText = (m: BibleMeta) => `${fmt(m.verseSpan)}절 (${fmt(m.entries)}줄)`
 
-/** 나(설정) — 지금은 '성경 본문 가져오기'만 (SPEC 7.1) */
+/** 나(설정) — 성경 본문 가져오기 (SPEC 7.1), 숨긴 카드 (SPEC 8.5) */
 export default function SettingsScreen() {
   const status = useBibleStatus()
   const inputRef = useRef<HTMLInputElement>(null)
@@ -46,7 +47,7 @@ export default function SettingsScreen() {
 
       <section className="rounded-card bg-surface p-card shadow-card">
         <h2 className="mb-1 text-card-title font-extrabold">성경 본문 가져오기</h2>
-        <p className="mb-4 text-[15px] leading-[1.6] text-ink-2">
+        <p className="mb-4 text-[16px] leading-[1.6] text-ink-2">
           PC에서 변환한 <b>krv.json</b>(개역개정), <b>easy.json</b>(쉬운성경)을 선택하세요. 두 파일을 한 번에 골라도
           됩니다. 본문은 이 기기에만 저장되고, 이후에는 인터넷 없이 읽을 수 있습니다.
         </p>
@@ -100,6 +101,8 @@ export default function SettingsScreen() {
           </ul>
         )}
       </section>
+
+      <HiddenCards />
     </div>
   )
 }

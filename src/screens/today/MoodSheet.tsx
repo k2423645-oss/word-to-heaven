@@ -56,7 +56,7 @@ export default function MoodSheet({ recent, onPick, onClose }: Props) {
         <h2 id="mood-title" className="mb-1 text-[22px] font-extrabold">
           지금 내 마음은?
         </h2>
-        <p className="mb-[18px] text-[14px] text-ink-2">고르면 그 마음에 맞는 말씀과 적용을 보여 드려요</p>
+        <p className="mb-[18px] text-[16px] text-ink-2">고르면 그 마음에 맞는 말씀과 적용을 보여 드려요</p>
 
         {recentReady.length > 0 && (
           <section className="mb-[18px]">
