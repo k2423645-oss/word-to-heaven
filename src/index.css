@@ -93,10 +93,10 @@
   --text-card-title: 20px;
   --text-logo: 18px;
   --text-logo--letter-spacing: -0.3px;
-  --text-krv: 18px;
-  --text-krv--line-height: 1.75;
-  --text-easy: 16px;
-  --text-easy--line-height: 1.7;
+  --text-verse: 18px;
+  --text-verse--line-height: 1.75;
+  --text-verse-sm: 16px;
+  --text-verse-sm--line-height: 1.7;
   --text-lead: 16px;
   --text-lead--line-height: 1.65;
   --text-label: 13px;
