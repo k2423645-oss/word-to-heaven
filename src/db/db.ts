@@ -1,0 +1,35 @@
+import Dexie, { type Table } from 'dexie'
+import type { BibleMeta, BibleVersion, StoredBook, StoredVerse } from '../types/bible'
+
+export class AppDB extends Dexie {
+  verses!: Table<StoredVerse, [string, number, number, number]>
+  books!: Table<StoredBook, [string, number]>
+  bibleMeta!: Table<BibleMeta, string>
+
+  constructor(name = 'word-to-heaven') {
+    super(name)
+    this.version(1).stores({
+      // 기본 키: [번역+책+장+절] / 장 단위 조회용 보조 색인
+      verses: '[version+b+c+v], [version+b+c]',
+      books: '[version+b]',
+      bibleMeta: 'version',
+    })
+  }
+}
+
+// b·c·v는 모두 숫자라 ±Infinity로 범위를 잡는다.
+// (Dexie.maxKey는 같은 배열 객체라 한 키에 여러 번 넣으면 IndexedDB가 DataError를 낸다)
+const LO = -Infinity
+const HI = Infinity
+
+/** 한 번역 전체 절을 고르는 쿼리 (기본 키 [version+b+c+v] 범위) */
+export function versesOf(d: AppDB, version: BibleVersion) {
+  return d.verses.where('[version+b+c+v]').between([version, LO, LO, LO], [version, HI, HI, HI], true, true)
+}
+
+/** 한 번역 전체 책을 고르는 쿼리 */
+export function booksOf(d: AppDB, version: BibleVersion) {
+  return d.books.where('[version+b]').between([version, LO], [version, HI], true, true)
+}
+
+export const db = new AppDB()
